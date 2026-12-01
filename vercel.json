@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/pages/([a-z0-9-]+)",
-      "destination": "/$1.html"
+      "source": "/([a-z0-9-]+)",
+      "destination": "/pages/$1.html"
     }
   ]
 }
