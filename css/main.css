@@ -1,0 +1,18 @@
+/*
+ * Arquivo principal compartilhado por todas as páginas.
+ * Os estilos específicos de cada página devem ser carregados separadamente
+ * depois deste arquivo.
+ */
+
+@import url("./base/fonts.css");
+@import url("./base/variables.css");
+@import url("./base/reset.css");
+@import url("./base/layout.css");
+@import url("./base/accessibility.css");
+
+@import url("./components/buttons.css");
+@import url("./components/cards.css");
+@import url("./components/content-blocks.css");
+@import url("./components/header.css");
+@import url("./components/hero.css");
+@import url("./components/footer.css");

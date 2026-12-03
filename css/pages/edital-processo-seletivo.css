@@ -1,4 +1,6 @@
-.pp-hero {
+/* Estilos específicos de edital-processo-seletivo. */
+
+.ed-hero {
     position: relative;
     display: flex;
     align-items: center;
@@ -9,20 +11,20 @@
     background: transparent;
 }
 
-.pp-hero-conteudo {
+.ed-hero-conteudo {
     width: 100%;
     max-width: 760px;
     margin: 0 auto;
     text-align: center;
 }
 
-.pp-hero-conteudo .bloco-titulo {
+.ed-hero-conteudo .bloco-titulo {
     margin-top: 0;
     margin-bottom: 16px;
     text-align: center;
 }
 
-.pp-introducao {
+.ed-introducao {
     width: 100%;
     max-width: 680px;
     margin: 0 auto;
@@ -32,16 +34,16 @@
 
 
 /* =========================================
-   Layout da política (índice + conteúdo)
+   Layout do edital (índice + conteúdo)
    ========================================= */
 
-.pp-politica {
+.ed-edital {
     position: relative;
     padding-top: clamp(40px, 6vw, 72px);
     background: transparent;
 }
 
-.pp-layout {
+.ed-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
     gap: clamp(32px, 6vw, 96px);
@@ -53,7 +55,7 @@
    Índice
    ========================================= */
 
-.pp-indice {
+.ed-indice {
     position: sticky;
     top: calc(var(--header-height) + 24px);
     max-height: calc(100svh - var(--header-height) - 48px);
@@ -65,7 +67,7 @@
     box-sizing: border-box;
 }
 
-.pp-etiqueta {
+.ed-etiqueta {
     margin-bottom: 14px;
     font-size: 0.78rem;
     font-weight: 700;
@@ -74,78 +76,77 @@
     color: #60B9F5;
 }
 
-.pp-indice ol {
+.ed-indice ol {
     margin: 0;
     padding-left: 1.4em;
 }
 
-.pp-indice li {
+.ed-indice li {
     padding-block: 3px;
     font-size: 0.93rem;
     line-height: 1.4;
     color: var(--text-muted);
 }
 
-.pp-indice li::marker {
+.ed-indice li::marker {
     font-weight: 600;
     color: var(--blue-light);
 }
 
-.pp-indice a {
+.ed-indice a {
     color: var(--text-muted);
 }
 
-.pp-indice a:hover {
+.ed-indice a:hover {
     color: var(--text);
 }
 
 
 /* =========================================
-   Seções da política
+   Seções do edital
    ========================================= */
 
-.pp-conteudo {
+.ed-conteudo {
     width: 100%;
     min-width: 0;
 }
 
-.pp-secao {
+.ed-secao {
     padding-block: clamp(24px, 4vw, 40px);
     border-top: 1px solid #FFFFFF;
     scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
-.pp-secao:first-child {
+.ed-secao:first-child {
     padding-top: 0;
     border-top: 0;
 }
 
-.pp-secao h2 {
+.ed-secao h2 {
     margin-bottom: 18px;
     font-size: clamp(1.3rem, 2.4vw, 1.75rem);
     font-weight: 700;
     color: var(--text);
 }
 
-.pp-secao p {
+.ed-secao p {
     color: var(--text-muted);
     font-size: 1.02rem;
     line-height: 1.85;
 }
 
-.pp-secao p + p,
-.pp-secao p + ul,
-.pp-secao ul + p {
+.ed-secao p + p,
+.ed-secao p + ul,
+.ed-secao ul + p {
     margin-top: 16px;
 }
 
-.pp-secao p strong,
-.pp-secao li strong {
+.ed-secao p strong {
     color: var(--text);
     font-weight: 600;
 }
 
-.pp-secao ul {
+.ed-secao ul {
     margin: 0;
     padding-left: 1.4em;
     color: var(--text-muted);
@@ -153,49 +154,93 @@
     line-height: 1.85;
 }
 
-.pp-secao li {
+.ed-secao li {
     padding-left: 0.3em;
 }
 
-.pp-secao li + li {
+.ed-secao li + li {
     margin-top: 10px;
 }
 
-.pp-secao li::marker {
+.ed-secao li::marker {
     color: #FFFFFF;
 }
 
-.pp-secao a {
+.ed-subitem {
+    padding-left: clamp(16px, 3vw, 32px);
+}
+
+.ed-secao a {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 
 /* =========================================
-   Canais de atendimento
+   Destaque final
    Mesmo padrão da citação de Sobre
    ========================================= */
 
-.pp-contato {
-    margin-top: 28px;
-    padding: 24px 32px;
+.ed-destaque {
+    margin: 28px 0 0;
+    padding: 28px 32px;
     border: 1px solid var(--line-blue);
     border-left: 4px solid var(--blue);
     border-radius: var(--radius);
     background: var(--surface-blue);
-}
-
-.pp-secao .pp-contato p {
-    margin-top: 0;
-    line-height: 1.7;
-}
-
-.pp-secao .pp-contato p + p {
-    margin-top: 8px;
-}
-
-.pp-secao .pp-contato p:first-child {
     color: var(--text);
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.85;
+}
+
+
+/* =========================================
+   Tabela do cronograma
+   ========================================= */
+
+.ed-tabela-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+}
+
+.ed-tabela {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+    line-height: 1.5;
+}
+
+.ed-tabela th,
+.ed-tabela td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line-blue);
+}
+
+.ed-tabela th {
+    font-weight: 700;
+    color: var(--blue-light);
+    background-color: color-mix(in srgb, var(--navy-dark) 55%, transparent);
+    white-space: nowrap;
+}
+
+.ed-tabela td {
+    color: var(--text-muted);
+}
+
+.ed-tabela td:first-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.ed-tabela tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 
@@ -204,12 +249,12 @@
    ========================================= */
 
 @media (max-width: 899px) {
-    .pp-layout {
+    .ed-layout {
         grid-template-columns: 1fr;
         gap: 32px;
     }
 
-    .pp-indice {
+    .ed-indice {
         position: static;
         max-height: none;
         overflow-y: visible;
@@ -222,28 +267,28 @@
    ========================================= */
 
 @media (max-width: 768px) {
-    .pp-hero {
+    .ed-hero {
         padding-top: 56px;
         padding-bottom: 56px;
     }
 
     /* Mesmo alinhamento de Sobre em telas menores */
-    .pp-hero-conteudo {
+    .ed-hero-conteudo {
         text-align: left;
     }
 
-    .pp-hero-conteudo .bloco-titulo {
+    .ed-hero-conteudo .bloco-titulo {
         margin-bottom: 16px;
         text-align: left;
     }
 
-    .pp-introducao {
+    .ed-introducao {
         margin: 0;
         text-align: left;
     }
 
-    .pp-contato {
-        padding: 22px 24px;
+    .ed-destaque {
+        padding: 24px;
     }
 }
 
@@ -253,22 +298,23 @@
    ========================================= */
 
 @media (max-width: 480px) {
-    .pp-hero {
+    .ed-hero {
         padding-top: 40px;
         padding-bottom: 44px;
     }
 
-    .pp-indice {
+    .ed-indice {
         padding: 20px 18px;
     }
 
-    .pp-secao p,
-    .pp-secao ul {
+    .ed-secao p,
+    .ed-secao ul {
         font-size: 0.98rem;
         line-height: 1.8;
     }
 
-    .pp-contato {
-        padding: 20px 18px;
+    .ed-destaque {
+        padding: 22px 18px;
+        font-size: 0.98rem;
     }
 }

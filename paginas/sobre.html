@@ -5,110 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO -->
-    <title>Contato | BIT - Empresa Júnior de Ciência da Computação na UNIOESTE</title>
-    <meta name="description" content="Fale com a BIT, empresa júnior de Ciência da Computação da UNIOESTE. Envie sua mensagem por e-mail, WhatsApp ou telefone e solicite um orçamento.">
+    <title>Sobre nós | BIT - Empresa Júnior de Ciência da Computação na UNIOESTE</title>
+    <meta name="description" content="Conheça a BIT, empresa júnior de Ciência da Computação da UNIOESTE. Desenvolvemos soluções tecnológicas com qualidade profissional, inovação e colaboração.">
     <meta name="author" content="BIT">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0F172A">
 
-    <link rel="canonical" href="https://www.bitej.com.br/contato">
+    <link rel="canonical" href="https://www.bitej.com.br/sobre">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.bitej.com.br/contato">
-    <meta property="og:title" content="Contato | BIT - Empresa Júnior de Ciência da Computação">
-    <meta property="og:description" content="Fale com a BIT e solicite um orçamento para o seu site, sistema ou solução tecnológica.">
+    <meta property="og:url" content="/sobre">
+    <meta property="og:title" content="Sobre nós | BIT - Empresa Júnior de Ciência da Computação">
+    <meta property="og:description" content="Conheça nossa história, nossos valores e a trajetória da BIT na UNIOESTE.">
     <meta property="og:image" content="/assets/images/logo.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contato | BIT">
-    <meta name="twitter:description" content="Fale com a BIT, empresa júnior de Ciência da Computação da UNIOESTE.">
+    <meta name="twitter:title" content="Sobre nós | BIT">
+    <meta name="twitter:description" content="Conheça a história e os valores da BIT, empresa júnior de Ciência da Computação da UNIOESTE.">
     <meta name="twitter:image" content="/assets/images/logo.png">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/css/contato.css">
-
-    <!-- ícone animado do menu mobile -->
-    <style>
-        .menu-toggle {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-        }
-
-        .menu-toggle:hover,
-        .menu-toggle:focus {
-            background: none;
-        }
-
-        .menu-icon {
-            position: relative;
-            display: block;
-            width: 24px;
-            height: 18px;
-        }
-
-        .menu-icon b {
-            position: absolute;
-            left: 0;
-            width: 24px;
-            height: 3px;
-            border-radius: 8px;
-            background: currentColor;
-        }
-
-        .menu-icon b:nth-child(1) {
-            top: 0;
-        }
-
-        .menu-icon b:nth-child(2) {
-            top: 50%;
-        }
-
-        .menu-icon b:nth-child(3) {
-            top: 100%;
-        }
-
-        /* ==================== INÍCIO: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
-        @media (max-width: 900px) {
-            .nav {
-                display: flex !important;
-                max-height: 0;
-                opacity: 0;
-                overflow: hidden;
-                visibility: hidden;
-                padding-top: 0 !important;
-                padding-bottom: 0 !important;
-                transform: translateY(-8px);
-                transition:
-                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.16s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0.22s;
-            }
-
-            .nav.aberto {
-                max-height: 500px;
-                opacity: 1;
-                visibility: visible;
-                padding-top: 1rem !important;
-                padding-bottom: 1.5rem !important;
-                transform: translateY(0);
-                transition:
-                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.16s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0s;
-            }
-        }
-        /* ==================== FIM: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
-    </style>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/pages/sobre.css">
 </head>
 
 <body>
@@ -143,16 +64,17 @@
             </button>
 
             <nav class="nav" id="menu" aria-label="Menu principal">
-                <a href="/sobre" class="nav-link">Sobre</a>
+                <a href="/sobre"
+                   class="nav-link"
+                   aria-current="page">Sobre</a>
+
                 <a href="/servicos" class="nav-link">Serviços</a>
                 <a href="/projetos" class="nav-link">Projetos</a>
                 <a href="/equipe" class="nav-link">Equipe</a>
                 <a href="/faq" class="nav-link">FAQ</a>
                 <a href="/processo-seletivo" class="nav-link">Processo seletivo</a>
 
-                <a href="/contato"
-                   class="btn btn-primary btn-sm"
-                   aria-current="page">
+                <a href="/contato" class="btn btn-primary btn-sm">
                     Fale conosco
                 </a>
             </nav>
@@ -161,89 +83,147 @@
 
     <main>
         <!-- APRESENTAÇÃO -->
-        <section class="bloco ct-hero" id="inicio">
+        <section class="bloco sobre-hero" id="inicio">
             <div class="container">
-                <div class="ct-hero-conteudo">
+                <div class="sobre-hero-conteudo">
                     <h1 class="bloco-titulo">
-                        Fale com a BIT
+                        Sobre nós
                     </h1>
 
-                    <p class="bloco-texto ct-introducao">
-                        Tem um projeto, uma dúvida ou quer solicitar um
-                        orçamento? Escolha o canal que preferir e entre
-                        em contato conosco. Horário de atendimento: Segunda a sexta, das 08:00 às 18:00.
+                    <p class="bloco-texto sobre-introducao">
+                        Somos uma empresa júnior apaixonada por tecnologia.
+                        Estamos sempre em busca de novos conhecimentos na
+                        área e apreciamos a oportunidade de compartilhar
+                        o que sabemos com outras pessoas.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- CANAIS -->
-        <section class="bloco ct-canais" id="canais">
+        <!-- QUEM SOMOS -->
+        <section class="bloco sobre-identidade" id="identidade">
             <div class="container">
                 <div class="separador">
-                    <span>Canais de atendimento</span>
+                    <span>Quem somos</span>
                 </div>
 
-                <div class="cards ct-cards">
-                    <a class="card card-icone ct-card-link"
-                       href="mailto:contato.bitej@gmail.com">
-                        <span class="icone">
-                            <img src="/assets/icons/mail.svg"
-                                 alt=""
-                                 width="22"
-                                 height="22">
-                        </span>
-                        <div>
-                            <h3>E-mail</h3>
-                            <p>contato.bitej@gmail.com</p>
-                        </div>
-                    </a>
+                <div class="sobre-identidade-conteudo">
+                    <div class="sobre-identidade-cabecalho">
+                        <h2 class="bloco-titulo">
+                            Mais do que tecnologia, somos pessoas.
+                        </h2>
 
-                    <a class="card card-icone ct-card-link"
-                       href="https://wa.me/554598247429"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        <span class="icone">
-                            <img src="/assets/icons/message-circle.svg"
-                                 alt=""
-                                 width="22"
-                                 height="22">
-                        </span>
-                        <div>
-                            <h3>WhatsApp</h3>
-                            <p>+55 (45) 9 98247429</p>
-                        </div>
-                    </a>
+                        <p class="sobre-identidade-descricao">
+                            A BIT é a empresa júnior de Ciência da Computação
+                            da Universidade Estadual do Oeste do Paraná
+                            (UNIOESTE), em Cascavel.
+                        </p>
+                    </div>
 
-                    <a class="card card-icone ct-card-link"
-                       href="tel:+5545998247429">
-                        <span class="icone">
-                            <img src="/assets/icons/phone.svg"
-                                 alt=""
-                                 width="22"
-                                 height="22">
-                        </span>
-                        <div>
-                            <h3>Telefone</h3>
-                            <p>+55 (45) 9 98247429</p>
-                        </div>
-                    </a>
+                    <blockquote class="sobre-citacao">
+                        <span class="sobre-citacao-marca"
+                              aria-hidden="true">“</span>
 
-                    <a class="card card-icone ct-card-link"
-                       href="https://www.google.com/maps/place/BIT+%E2%80%93+Empresa+J%C3%BAnior+de+Ci%C3%AAncia+da+Computa%C3%A7%C3%A3o/@-24.9881747,-53.4495957,166m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94f3d50001ca08b3:0xaf7a4dd297e8c220!8m2!3d-24.9881759!4d-53.448952!16s%2Fg%2F11nvt8__kl"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        <span class="icone">
-                            <img src="/assets/icons/map-pin.svg"
-                                 alt=""
-                                 width="22"
-                                 height="22">
-                        </span>
-                        <div>
-                            <h3>Endereço</h3>
-                            <p>UNIOESTE, Bloco F, Sala 7, Cascavel – PR, Brasil</p>
-                        </div>
-                    </a>
+                        <p>
+                            Somos uma equipe formada por estudantes com
+                            diferentes perfis, experiências e habilidades.
+                            Essa diversidade é o que torna nossa equipe
+                            tão única.
+                        </p>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOSSA HISTÓRIA -->
+        <section class="bloco sobre-historia" id="historia">
+            <div class="container">
+                <div class="separador">
+                    <span>Nossa trajetória</span>
+                </div>
+
+                <div class="sobre-historia-grid">
+                    <div class="sobre-historia-intro">
+                        <p class="sobre-historia-etiqueta">Desde 2016</p>
+
+                        <h2 class="bloco-titulo">
+                            Uma história construída por gerações.
+                        </h2>
+
+                        <p class="bloco-texto">
+                            Conhecimento, colaboração e evolução fazem parte
+                            da trajetória da BIT desde sua fundação.
+                        </p>
+                    </div>
+
+                    <div class="sobre-historia-conteudo">
+
+                        <article class="sobre-evento">
+                            <div class="sobre-evento-marcador" aria-hidden="true">
+                                <span></span>
+                            </div>
+
+                            <div class="sobre-evento-corpo">
+                                <p class="sobre-evento-data">
+                                    19 de dezembro de 2016
+                                </p>
+
+                                <h3>O início da BIT</h3>
+
+                                <p>
+                                    A história da BIT começa com a realização
+                                    da Assembleia Geral de Constituição da
+                                    associação, ocasião em que foi aprovado
+                                    seu Estatuto Social e empossada sua
+                                    primeira Diretoria Executiva.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="sobre-evento">
+                            <div class="sobre-evento-marcador" aria-hidden="true">
+                                <span></span>
+                            </div>
+
+                            <div class="sobre-evento-corpo">
+                                <p class="sobre-evento-data">
+                                    Uma trajetória coletiva
+                                </p>
+
+                                <h3>Conhecimento que se renova</h3>
+
+                                <p>
+                                    Ao longo dos anos, diferentes gerações
+                                    de estudantes contribuíram para fortalecer
+                                    e consolidar a BIT como parte importante
+                                    da experiência acadêmica dos estudantes
+                                    de Ciência da Computação da UNIOESTE.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="sobre-evento">
+                            <div class="sobre-evento-marcador" aria-hidden="true">
+                                <span></span>
+                            </div>
+
+                            <div class="sobre-evento-corpo">
+                                <p class="sobre-evento-data">
+                                    Presente e futuro
+                                </p>
+
+                                <h3>Evoluir para transformar</h3>
+
+                                <p>
+                                    A BIT segue valorizando o aprendizado
+                                    contínuo, a colaboração e o desenvolvimento
+                                    de soluções tecnológicas, conectando a
+                                    formação universitária às necessidades
+                                    de pessoas e organizações.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -288,7 +268,7 @@
                 <div class="footer-col">
                     <h2>Institucional</h2>
 
-                    <a href="/sobre">Sobre</a>
+                    <a href="/sobre" aria-current="page">Sobre</a>
                     <a href="/faq">FAQ</a>
                     <a href="/politica-de-privacidade">Política de Privacidade</a>
                 </div>

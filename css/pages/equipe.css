@@ -1,3 +1,5 @@
+/* Estilos específicos de equipe. */
+
 .equipe-section {
     padding-top: clamp(64px, 8vw, 80px);
 }
@@ -226,3 +228,21 @@
         transform: none;
     }
 }
+
+/* Posicionamento do card do professor em telas maiores. */
+@media (min-width: 1024px) {
+    .equipe-grid {
+        --equipe-colunas: 3;
+        --equipe-gap: 2rem;
+    }
+
+    .equipe-card-professor {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(
+            (100% - (var(--equipe-colunas) - 1) * var(--equipe-gap))
+            / var(--equipe-colunas)
+        );
+    }
+}
+

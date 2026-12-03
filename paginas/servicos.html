@@ -5,110 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO -->
-    <title>Projetos | BIT - Empresa Júnior de Ciência da Computação na UNIOESTE</title>
-    <meta name="description" content="Conheça os projetos desenvolvidos pela BIT, empresa júnior de Ciência da Computação da UNIOESTE.">
+    <title>Serviços | BIT - Empresa Júnior de Ciência da Computação na UNIOESTE</title>
+    <meta name="description" content="Conheça os serviços da BIT: desenvolvimento de websites e aplicações web, manutenção, otimização de desempenho, consultoria, hospedagem e suporte técnico.">
     <meta name="author" content="BIT">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0F172A">
 
-    <link rel="canonical" href="https://www.bitej.com.br/projetos">
+    <link rel="canonical" href="https://www.bitej.com.br/servicos">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.bitej.com.br/projetos">
-    <meta property="og:title" content="Projetos | BIT - Empresa Júnior de Ciência da Computação">
-    <meta property="og:description" content="Veja os projetos que a BIT já desenvolveu para clientes e parceiros.">
+    <meta property="og:url" content="/servicos">
+    <meta property="og:title" content="Serviços | BIT - Empresa Júnior de Ciência da Computação">
+    <meta property="og:description" content="Websites, sistemas e soluções tecnológicas sob medida, com o selo acadêmico da UNIOESTE.">
     <meta property="og:image" content="/assets/images/logo.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Projetos | BIT">
-    <meta name="twitter:description" content="Veja os projetos que a BIT, empresa júnior de Ciência da Computação da UNIOESTE, já desenvolveu.">
+    <meta name="twitter:title" content="Serviços | BIT">
+    <meta name="twitter:description" content="Conheça os serviços de tecnologia oferecidos pela BIT, empresa júnior de Ciência da Computação da UNIOESTE.">
     <meta name="twitter:image" content="/assets/images/logo.png">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/css/projetos.css">
-
-    <!-- ícone animado do menu mobile -->
-    <style>
-        .menu-toggle {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-        }
-
-        .menu-toggle:hover,
-        .menu-toggle:focus {
-            background: none;
-        }
-
-        .menu-icon {
-            position: relative;
-            display: block;
-            width: 24px;
-            height: 18px;
-        }
-
-        .menu-icon b {
-            position: absolute;
-            left: 0;
-            width: 24px;
-            height: 3px;
-            border-radius: 8px;
-            background: currentColor;
-        }
-
-        .menu-icon b:nth-child(1) {
-            top: 0;
-        }
-
-        .menu-icon b:nth-child(2) {
-            top: 50%;
-        }
-
-        .menu-icon b:nth-child(3) {
-            top: 100%;
-        }
-
-        /* ==================== INÍCIO: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
-        @media (max-width: 900px) {
-            .nav {
-                display: flex !important;
-                max-height: 0;
-                opacity: 0;
-                overflow: hidden;
-                visibility: hidden;
-                padding-top: 0 !important;
-                padding-bottom: 0 !important;
-                transform: translateY(-8px);
-                transition:
-                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.16s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0.22s;
-            }
-
-            .nav.aberto {
-                max-height: 500px;
-                opacity: 1;
-                visibility: visible;
-                padding-top: 1rem !important;
-                padding-bottom: 1.5rem !important;
-                transform: translateY(0);
-                transition:
-                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.16s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0s;
-            }
-        }
-        /* ==================== FIM: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
-    </style>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/pages/servicos.css">
 </head>
 
 <body>
@@ -144,10 +65,12 @@
 
             <nav class="nav" id="menu" aria-label="Menu principal">
                 <a href="/sobre" class="nav-link">Sobre</a>
-                <a href="/servicos" class="nav-link">Serviços</a>
-                <a href="/projetos"
+
+                <a href="/servicos"
                    class="nav-link"
-                   aria-current="page">Projetos</a>
+                   aria-current="page">Serviços</a>
+
+                <a href="/projetos" class="nav-link">Projetos</a>
                 <a href="/equipe" class="nav-link">Equipe</a>
                 <a href="/faq" class="nav-link">FAQ</a>
                 <a href="/processo-seletivo" class="nav-link">Processo seletivo</a>
@@ -161,136 +84,152 @@
 
     <main>
         <!-- APRESENTAÇÃO -->
-        <section class="bloco pj-hero" id="inicio">
+        <section class="bloco servicos-hero" id="inicio">
             <div class="container">
-                <div class="pj-hero-conteudo">
+                <div class="servicos-hero-conteudo">
                     <h1 class="bloco-titulo">
-                        Nossos projetos
+                        Nossos serviços
                     </h1>
 
-                    <p class="bloco-texto pj-introducao">
-                        Veja alguns dos projetos que a BIT já desenvolveu ou está desenvolvendo. Cada um nasceu de uma necessidade real e foi construído por estudantes de Ciência da Computação da UNIOESTE.
+                    <p class="bloco-texto servicos-introducao">
+                        Do primeiro contato à entrega, criamos websites, sistemas
+                        e soluções sob medida para o seu negócio, com a qualidade
+                        de quem une a formação da UNIOESTE à prática do mercado.
                     </p>
+
+                    <div class="servicos-hero-botoes">
+                        <a href="/contato" class="btn btn-primary">Fale conosco</a>
+                        <a href="#o-que-fazemos" class="btn btn-outline">Ver serviços</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- PROJETOS -->
-        <section class="bloco pj-projetos" id="projetos">
+        <!-- O QUE FAZEMOS -->
+        <section class="bloco" id="o-que-fazemos">
+            <div class="container">
+
+                <div class="separador">
+                    <span>O que fazemos</span>
+                </div>
+
+                <h2 class="bloco-titulo">
+                    Soluções de tecnologia de ponta a ponta.
+                </h2>
+
+                <p class="bloco-texto">
+                    Atendemos empresas, instituições e profissionais que precisam
+                    de uma presença online sólida ou de sistemas que funcionem
+                    de forma estável e eficiente.
+                </p>
+
+                <div class="servicos-grid">
+                    <article class="card card-icone">
+                        <div class="icone"><img src="/assets/icons/layout-dashboard.svg" alt="" width="24" height="24"></div>
+                        <div>
+                            <h3>Desenvolvimento de websites</h3>
+                            <p>Criamos websites modernos, responsivos e otimizados, garantindo a melhor experiência para os usuários e destacando sua presença online.</p>
+                        </div>
+                    </article>
+
+                    <article class="card card-icone">
+                        <div class="icone"><img src="/assets/icons/wrench.svg" alt="" width="24" height="24"></div>
+                        <div>
+                            <h3>Manutenção de sistemas</h3>
+                            <p>Realizamos manutenção contínua e aprimoramentos em sistemas, assegurando seu funcionamento estável e eficiente.</p>
+                        </div>
+                    </article>
+
+                    <article class="card card-icone">
+                        <div class="icone"><img src="/assets/icons/gauge.svg" alt="" width="24" height="24"></div>
+                        <div>
+                            <h3>Otimização de desempenho</h3>
+                            <p>Analisamos e otimizamos a performance de seus sistemas e websites para garantir rapidez e eficiência, melhorando a experiência do usuário.</p>
+                        </div>
+                    </article>
+
+                    <article class="card card-icone">
+                        <div class="icone"><img src="/assets/icons/search.svg" alt="" width="24" height="24"></div>
+                        <div>
+                            <h3>Consultoria em tecnologia</h3>
+                            <p>Oferecemos consultoria especializada para ajudar empresas a tomarem decisões estratégicas na implementação e gestão de soluções tecnológicas.</p>
+                        </div>
+                    </article>
+
+                    <article class="card card-icone">
+                        <div class="icone"><img src="/assets/icons/briefcase.svg" alt="" width="24" height="24"></div>
+                        <div>
+                            <h3>Desenvolvimento de aplicações web</h3>
+                            <p>Criamos aplicações web personalizadas, utilizando as tecnologias mais recentes para atender às necessidades específicas do seu negócio.</p>
+                        </div>
+                    </article>
+
+                    <article class="card card-icone">
+                        <div class="icone"><img src="/assets/icons/cloud-rain.svg" alt="" width="24" height="24"></div>
+                        <div>
+                            <h3>Hospedagem e suporte técnico</h3>
+                            <p>Fornecemos serviços de hospedagem e suporte técnico para garantir que seus websites e sistemas estejam sempre disponíveis e funcionando sem problemas.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECNOLOGIAS -->
+        <section class="bloco servicos-tecnologias" id="tecnologias">
             <div class="container">
                 <div class="separador">
-                    <span>Projetos realizados</span>
+                    <span>Tecnologias</span>
                 </div>
 
-                <div class="pj-grid">
-                    <!-- PROJETO 1 -->
-                    <article class="card pj-card">
-                        <div class="pj-imagem">
-                            <img src="/assets/images/projetos/pel.jpg"
-                                 alt="PEL"
-                                 width="1280"
-                                 height="720"
-                                 loading="lazy">
-                        </div>
+                <div class="servicos-tecnologias-grid">
+                    <div class="servicos-tecnologias-intro">
+                        <p class="servicos-etiqueta">Nossa stack</p>
 
-                        <div class="pj-corpo">
-                            <p class="pj-categoria">Suporte e manutenção de software</p>
+                        <h2 class="bloco-titulo">
+                            Tecnologias utilizadas.
+                        </h2>
 
-                            <h3>PEL UNIOESTE</h3>
-
-                            <p>Estamos prestando suporte e manutenção ao sistema do PEL (Programa de Ensino de Línguas) da UNIOESTE.</p>
-
-                            <ul class="pj-tecnologias" aria-label="Tecnologias utilizadas">
-                                <li>HTML5</li>
-                                <li>CSS3</li>
-                                <li>JavaScript</li>
-                                <li>Java</li>
-                                <li>Docker</li>
-                                <li>PostgreSQL</li>
-                            </ul>
-
-                            <a class="btn btn-outline btn-sm"
-                               href="https://www.facebook.com/peldaunioeste"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Ver projeto
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- PROJETO 2 -->
-                    <article class="card pj-card">
-                        <div class="pj-imagem">
-                            <img src="/assets/images/projetos/ceapac_huop.jpg"
-                                 alt="CEAPAC"
-                                 width="1280"
-                                 height="720"
-                                 loading="lazy">
-                        </div>
-
-                        <div class="pj-corpo">
-                            <p class="pj-categoria">Desenvolvimento de sistemas</p>
-
-                            <h3>CEAPAC</h3>
-
-                            <p>Estamos desenvolvendo um sistema completo para o CEAPAC (Centro de Atenção e Pesquisa em Anomalias Craniofaciais).</p>
-
-                            <ul class="pj-tecnologias" aria-label="Tecnologias utilizadas">
-                                <li>HTML5</li>
-                                <li>CSS3</li>
-                                <li>TypeScript</li>
-                                <li>React</li>
-                            </ul>
-
-                            <a class="btn btn-outline btn-sm"
-                               href="https://www.facebook.com/ceapac.ceapac"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Ver projeto
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- PROJETO 3 -->
-                    <article class="card pj-card">
-                        <div class="pj-imagem">
-                            <img src="/assets/images/projetos/seminc.png"
-                                 alt="SEMINC"
-                                 width="1280"
-                                 height="720"
-                                 loading="lazy">
-                        </div>
-
-                        <div class="pj-corpo">
-                            <p class="pj-categoria">Desenvolvimento de websites</p>
-
-                            <h3>SEMINC UNIOESTE</h3>
-
-                            <p>Refizemos a página da SEMINC (Semana Acadêmica de Computação) no site de Ciência da Computação da UNIOESTE.</p>
-
-                            <ul class="pj-tecnologias" aria-label="Tecnologias utilizadas">
-                                <li>HTML5</li>
-                                <li>CSS3</li>
-                                <li>JavaScript</li>
-                            </ul>
-
-                            <a class="btn btn-outline btn-sm"
-                               href="https://www.inf.unioeste.br/seminc"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Ver projeto
-                            </a>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- CHAMADA FINAL -->
-                <div class="bloco-acao">
-                    <p>Quer ver o seu projeto aqui? Fale com a nossa equipe.</p>
-
-                    <div class="bloco-acao-botoes">
-                        <a href="/contato" class="btn btn-primary">Fale conosco</a>
+                        <p class="bloco-texto">
+                            Trabalhamos com linguagens e ferramentas consolidadas
+                            no mercado, escolhendo a mais adequada para as
+                            necessidades de cada projeto.
+                        </p>
                     </div>
+
+                    <div class="tech-icons">
+                        <div><img src="/assets/tech-icons/html5-plain.svg" alt="HTML5" width="75" height="75"><span>HTML5</span></div>
+                        <div><img src="/assets/tech-icons/css3-plain.svg" alt="CSS3" width="75" height="75"><span>CSS3</span></div>
+                        <div><img src="/assets/tech-icons/javascript-plain.svg" alt="JavaScript" width="75" height="75"><span>JavaScript</span></div>
+                        <div><img src="/assets/tech-icons/typescript-plain.svg" alt="TypeScript" width="75" height="75"><span>TypeScript</span></div>
+                        <div><img src="/assets/tech-icons/nodejs-plain.svg" alt="Node.js" width="75" height="75"><span>Node.js</span></div>
+                        <div><img src="/assets/tech-icons/spring-original.svg" alt="Spring" width="75" height="75"><span>Spring</span></div>
+                        <div><img src="/assets/tech-icons/bootstrap-original.svg" alt="Bootstrap" width="75" height="75"><span>Bootstrap</span></div>
+                        <div><img src="/assets/tech-icons/react-original.svg" alt="React" width="75" height="75"><span>React</span></div>
+                        <div><img src="/assets/tech-icons/python-plain.svg" alt="Python" width="75" height="75"><span>Python</span></div>
+                        <div><img src="/assets/tech-icons/java-plain.svg" alt="Java" width="75" height="75"><span>Java</span></div>
+                        <div><img src="/assets/tech-icons/c-original.svg" alt="C" width="75" height="75"><span>C</span></div>
+                        <div><img src="/assets/tech-icons/cplusplus-plain.svg" alt="C++" width="75" height="75"><span>C++</span></div>
+                        <div><img class="invert" src="/assets/tech-icons/bash-plain.svg" alt="Bash" width="75" height="75"><span>Bash</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAMADA FINAL -->
+        <section class="bloco" id="contato">
+            <div class="container">
+                <div class="separador">
+                    <span>Contato</span>
+                </div>
+
+                <div class="cta-card">
+                    <h2><mark>Vamos tirar sua ideia do papel?</mark></h2>
+                    <p>Conte para a BIT o que você precisa e receba uma proposta para o seu projeto.</p>
+                    <a href="/contato" class="btn btn-primary">
+                        Fale conosco
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
                 </div>
             </div>
         </section>
