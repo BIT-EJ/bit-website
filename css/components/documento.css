@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Documento longo (índice lateral + seções)
+   Usado em edital-processo-seletivo e politica-de-privacidade
+   Antes: .ed-* e .pp-*
+   ========================================================================== */
+
+.doc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+}
+
+
+/* =========================================
+   Índice
+   ========================================= */
+
+.doc-indice {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    max-height: calc(100svh - var(--header-height) - 48px);
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--line-blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+    box-sizing: border-box;
+}
+
+.doc-indice .etiqueta {
+    margin-bottom: 14px;
+}
+
+.doc-indice ol {
+    margin: 0;
+    padding-left: 1.4em;
+}
+
+.doc-indice li {
+    padding-block: 3px;
+    font-size: 0.93rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.doc-indice li::marker {
+    font-weight: 600;
+    color: var(--blue-light);
+}
+
+.doc-indice a {
+    color: var(--text-muted);
+}
+
+.doc-indice a:hover {
+    color: var(--text);
+}
+
+
+/* =========================================
+   Seções
+   ========================================= */
+
+.doc-conteudo {
+    width: 100%;
+    min-width: 0;
+}
+
+.doc-secao {
+    padding-block: clamp(24px, 4vw, 40px);
+    border-top: 1px solid #FFFFFF;
+    scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.doc-secao:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.doc-secao h2 {
+    margin-bottom: 18px;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.doc-secao p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.85;
+}
+
+.doc-secao p + p,
+.doc-secao p + ul,
+.doc-secao ul + p {
+    margin-top: 16px;
+}
+
+.doc-secao p strong,
+.doc-secao li strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.doc-secao ul {
+    margin: 0;
+    padding-left: 1.4em;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.85;
+}
+
+.doc-secao li {
+    padding-left: 0.3em;
+}
+
+.doc-secao li + li {
+    margin-top: 10px;
+}
+
+.doc-secao li::marker {
+    color: #FFFFFF;
+}
+
+.doc-secao a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================
+   Responsividade
+   ========================================= */
+
+@media (max-width: 899px) {
+    .doc-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .doc-indice {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 480px) {
+    .doc-indice {
+        padding: 20px 18px;
+    }
+
+    .doc-secao p,
+    .doc-secao ul {
+        font-size: 0.98rem;
+        line-height: 1.8;
+    }
+}

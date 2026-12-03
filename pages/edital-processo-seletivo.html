@@ -28,87 +28,8 @@
     <meta name="twitter:image" content="/assets/images/logo.png">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/css/edital-processo-seletivo.css">
-
-    <!-- ícone animado do menu mobile -->
-    <style>
-        .menu-toggle {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-        }
-
-        .menu-toggle:hover,
-        .menu-toggle:focus {
-            background: none;
-        }
-
-        .menu-icon {
-            position: relative;
-            display: block;
-            width: 24px;
-            height: 18px;
-        }
-
-        .menu-icon b {
-            position: absolute;
-            left: 0;
-            width: 24px;
-            height: 3px;
-            border-radius: 8px;
-            background: currentColor;
-        }
-
-        .menu-icon b:nth-child(1) {
-            top: 0;
-        }
-
-        .menu-icon b:nth-child(2) {
-            top: 50%;
-        }
-
-        .menu-icon b:nth-child(3) {
-            top: 100%;
-        }
-
-        /* ==================== INÍCIO: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
-        @media (max-width: 900px) {
-            .nav {
-                display: flex !important;
-                max-height: 0;
-                opacity: 0;
-                overflow: hidden;
-                visibility: hidden;
-                padding-top: 0 !important;
-                padding-bottom: 0 !important;
-                transform: translateY(-8px);
-                transition:
-                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.16s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0.22s;
-            }
-
-            .nav.aberto {
-                max-height: 500px;
-                opacity: 1;
-                visibility: visible;
-                padding-top: 1rem !important;
-                padding-bottom: 1.5rem !important;
-                transform: translateY(0);
-                transition:
-                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.16s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0s;
-            }
-        }
-        /* ==================== FIM: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
-    </style>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/edital-processo-seletivo.css">
 </head>
 
 <body>
@@ -161,14 +82,14 @@
 
     <main>
         <!-- APRESENTAÇÃO -->
-        <section class="bloco ed-hero" id="inicio">
+        <section class="bloco pagina-hero" id="inicio">
             <div class="container">
-                <div class="ed-hero-conteudo">
+                <div class="pagina-hero-conteudo">
                     <h1 class="bloco-titulo">
                         Edital para o Processo Seletivo
                     </h1>
 
-                    <p class="bloco-texto ed-introducao">
+                    <p class="bloco-texto pagina-introducao">
                         A BIT - Empresa Júnior Ciência da Computação,
                         UNIOESTE - Campus Cascavel, torna público o edital
                         de abertura do Processo Seletivo 01/2026 com
@@ -181,16 +102,16 @@
         </section>
 
         <!-- EDITAL -->
-        <section class="bloco ed-edital" id="edital">
+        <section class="bloco secao-pagina ed-edital" id="edital">
             <div class="container">
                 <div class="separador">
                     <span>Edital</span>
                 </div>
 
-                <div class="ed-layout">
+                <div class="doc-layout">
                     <!-- ÍNDICE -->
-                    <aside class="ed-indice" aria-label="Índice do edital">
-                        <p class="ed-etiqueta">Índice</p>
+                    <aside class="doc-indice" aria-label="Índice do edital">
+                        <p class="etiqueta">Índice</p>
 
                         <ol>
                             <li><a href="#beneficios">Benefícios da Empresa Júnior</a></li>
@@ -214,8 +135,8 @@
                     </aside>
 
                     <!-- CONTEÚDO -->
-                    <div class="ed-conteudo">
-                        <section class="ed-secao" id="beneficios">
+                    <div class="doc-conteudo">
+                        <section class="doc-secao" id="beneficios">
                             <h2>1. Benefícios da Empresa Júnior</h2>
 
                             <p>O papel das Empresas Juniores (EJ’s) é possibilitar aos estudantes a oportunidade de aprimoramento técnico através de trabalhos realizados dando a eles uma visão real, possibilitando a resolução de problemas práticos e o aprimoramento pessoal/humano através do engajamento numa organização que esteja preocupada com seu desenvolvimento como indivíduo.</p>
@@ -227,7 +148,7 @@
                             <p>Desenvolvem competências técnicas e comportamentais, além de assumir responsabilidades de liderança, tomada de decisões e planejamento em alguma área. Essa experiência permite ao aluno a vivência de situações reais, semelhantes àquelas que um funcionário de uma empresa se depara.</p>
                         </section>
 
-                        <section class="ed-secao" id="objetivos">
+                        <section class="doc-secao" id="objetivos">
                             <h2>2. Objetivos</h2>
 
                             <ul>
@@ -247,13 +168,13 @@
                             </ul>
                         </section>
 
-                        <section class="ed-secao" id="vagas">
+                        <section class="doc-secao" id="vagas">
                             <h2>3. Das Vagas</h2>
 
                             <p>Todos os candidatos aprovados no processo seletivo terão uma vaga para participar do processo de trainee 2026.</p>
                         </section>
 
-                        <section class="ed-secao" id="competencias">
+                        <section class="doc-secao" id="competencias">
                             <h2>4. Das Competências Básicas</h2>
 
                             <p>Para atuar em uma empresa júnior o candidato deve estar interessado em assumir um compromisso. É necessário que o candidato tenha motivação para o desenvolvimento de algumas competências para que se viabilize o trabalho dentro da empresa. É importante que o candidato se identifique com os valores pregados pela empresa e pelo MEJ (Movimento Empresa Júnior), sendo eles:</p>
@@ -273,7 +194,7 @@
                             </ul>
                         </section>
 
-                        <section class="ed-secao" id="requisitos">
+                        <section class="doc-secao" id="requisitos">
                             <h2>5. Dos Requisitos do Candidato</h2>
 
                             <p><strong>5.1.</strong> Estar regularmente matriculado no curso de Ciência da Computação da Universidade Estadual do Oeste do Paraná;</p>
@@ -283,7 +204,7 @@
                             <p><strong>5.3.</strong> Cumprir as determinações deste edital.</p>
                         </section>
 
-                        <section class="ed-secao" id="desclassificacao">
+                        <section class="doc-secao" id="desclassificacao">
                             <h2>6. Dos Critérios de Desclassificação</h2>
 
                             <p><strong>6.1.</strong> Será considerado desclassificado o candidato que não comparecer a alguma etapa, prevista neste edital.</p>
@@ -297,13 +218,13 @@
                             <p><strong>6.5.</strong> Utilizar ou tentar utilizar meios fraudulentos ou ilegais para obter aprovação própria ou de terceiros, em qualquer etapa do processo seletivo.</p>
                         </section>
 
-                        <section class="ed-secao" id="inscricoes">
+                        <section class="doc-secao" id="inscricoes">
                             <h2>7. Das Inscrições</h2>
 
                             <p>Todos aqueles que preencheram o formulário online estão inscritos no processo seletivo de 2026.</p>
                         </section>
 
-                        <section class="ed-secao" id="selecao">
+                        <section class="doc-secao" id="selecao">
                             <h2>8. Da Seleção</h2>
 
                             <p>A seleção dos candidatos será dividida em duas etapas e suas datas estão definidas no item 9 deste edital. O comparecimento em todas elas serão obrigatório. O processo de seleção tem caráter eliminatório e consiste em:</p>
@@ -322,7 +243,7 @@
                             <p>Ao chegar à data limite de entrega dos projetos, as equipes deverão apresentar suas ações para a diretoria executiva. A partir disto todos os trainees serão avaliados e terão sua efetivação na empresa deferida ou indeferida. A seleção será coordenada por uma Comissão Examinadora, composta de 04 (quatro) membros da BIT.</p>
                         </section>
 
-                        <section class="ed-secao" id="etapas">
+                        <section class="doc-secao" id="etapas">
                             <h2>9. Das Etapas</h2>
 
                             <p><strong>1ª etapa:</strong> Envio do formulário de inscrição - o formulário está disponível no link e deve ser enviado até o dia 09/08/2026 às 23:59.</p>
@@ -334,31 +255,31 @@
                             <p><strong>4ª etapa:</strong> Atividade avaliativa - Será realizada no período do dia 24 de agosto à 18 de setembro de 2026. Essa etapa é de caráter eliminatório.</p>
                         </section>
 
-                        <section class="ed-secao" id="resultados">
+                        <section class="doc-secao" id="resultados">
                             <h2>10. Da Divulgação de Resultados</h2>
 
                             <p>O resultado será divulgado pelo e-mail fornecido no momento da inscrição, em até uma semana após a apresentação da atividade avaliativa. Caso necessário, essa data pode ser alterada.</p>
                         </section>
 
-                        <section class="ed-secao" id="remuneracao">
+                        <section class="doc-secao" id="remuneracao">
                             <h2>11. Da Remuneração</h2>
 
                             <p>Por se tratar de uma associação civil sem fins lucrativos, as empresas juniores não oferecem remuneração para nenhum dos cargos. Todos os lucros obtidos são para manutenção da empresa e treinamentos.</p>
                         </section>
 
-                        <section class="ed-secao" id="horario">
+                        <section class="doc-secao" id="horario">
                             <h2>12. Do Horário de Trabalho</h2>
 
                             <p>A BIT trabalha com carga horária semanal de no mínimo 5 horas, sendo que OBRIGATORIAMENTE 1 hora deve ser dedicada a implementação, porém cada membro utiliza o tempo que julgar necessário para realizar a tarefa proposta no prazo proposto.</p>
                         </section>
 
-                        <section class="ed-secao" id="validade">
+                        <section class="doc-secao" id="validade">
                             <h2>13. Da Validade do Processo</h2>
 
                             <p>Este processo seletivo para novos membros trainees terá validade até o dia 19 de outubro, a partir da data de sua homologação, podendo ser prorrogado.</p>
                         </section>
 
-                        <section class="ed-secao" id="trainee">
+                        <section class="doc-secao" id="trainee">
                             <h2>14. Do Período de Trainee</h2>
 
                             <p>A partir da classificação o candidato torna-se Trainee da Empresa Júnior. O programa trainee terá como objetivo socializar e avaliar os candidatos com atividades práticas voltadas para cada área da empresa, tendo a oportunidade de conhecer de forma mais ampla o trabalho executado pela empresa.</p>
@@ -370,13 +291,13 @@
                             <p>O candidato selecionado no processo seletivo não será considerado membro efetivo da empresa, somente após o programa trainee o candidato terá sua efetivação concedida ou não.</p>
                         </section>
 
-                        <section class="ed-secao" id="duracao">
+                        <section class="doc-secao" id="duracao">
                             <h2>15. Da Duração</h2>
 
                             <p>Assim que o candidato se tornar membro efetivo da BIT poderá permanecer quanto tempo quiser dentro da empresa. Salvo casos em que o membro for demitido, excluído, concluir o curso ou renunciar.</p>
                         </section>
 
-                        <section class="ed-secao" id="disposicoes">
+                        <section class="doc-secao" id="disposicoes">
                             <h2>16. Das Disposições Finais</h2>
 
                             <p><strong>16.1.</strong> Os casos omissos serão decididos pelos membros da Diretoria Executiva da BIT.</p>
@@ -406,7 +327,7 @@
                             </blockquote>
                         </section>
 
-                        <section class="ed-secao" id="anexo-1">
+                        <section class="doc-secao" id="anexo-1">
                             <h2>Anexo I - Cronograma</h2>
 
                             <div class="ed-tabela-wrapper">

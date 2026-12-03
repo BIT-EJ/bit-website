@@ -1,42 +1,7 @@
-.sobre-hero {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: auto;
-    padding-top: 80px;
-    padding-bottom: 80px;
-    overflow: hidden;
-    background: transparent;
-}
-
 .sobre-hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-}
-
-/* Área que contém o título e a descrição */
-.sobre-hero-conteudo {
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-/* Título com as mesmas regras do FAQ */
-.sobre-hero-conteudo .bloco-titulo {
-    margin-top: 0;
-    margin-bottom: 16px;
-    text-align: center;
-}
-
-/* Descrição com a mesma largura e espaçamento do FAQ */
-.sobre-introducao {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto;
-    line-height: 1.7;
-    text-align: center;
 }
 
 
@@ -134,37 +99,6 @@
     background: transparent;
 }
 
-.sobre-historia-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(40px, 8vw, 120px);
-    align-items: start;
-}
-
-.sobre-historia-intro {
-    position: sticky;
-    top: calc(var(--header-height) + 32px);
-}
-
-.sobre-historia-intro .bloco-titulo {
-    max-width: 520px;
-}
-
-.sobre-historia-intro .bloco-texto {
-    max-width: 460px;
-    line-height: 1.85;
-}
-
-.sobre-historia-etiqueta {
-    margin-bottom: 12px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #60B9F5;
-}
-
-
 /* =========================================
    Linha do tempo
    ========================================= */
@@ -250,78 +184,10 @@
 
 
 /* =========================================
-   Responsividade: telas médias
-   ========================================= */
-
-@media (max-width: 1100px) {
-    .sobre-historia-grid {
-        gap: 40px;
-    }
-}
-
-
-/* =========================================
-   Responsividade: tablets
-   ========================================= */
-
-@media (max-width: 899px) {
-    .sobre-hero {
-        min-height: auto;
-    }
-
-    .sobre-hero-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sobre-hero-conteudo {
-        max-width: 760px;
-    }
-
-    .sobre-historia-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .sobre-historia-intro .bloco-titulo {
-        max-width: 720px;
-    }
-
-    .sobre-historia-intro {
-        position: static;
-    }
-
-    .sobre-identidade-conteudo {
-        max-width: none;
-    }
-}
-
-
-/* =========================================
    Responsividade: tablets e celulares
    ========================================= */
 
 @media (max-width: 768px) {
-    .sobre-hero {
-        padding-top: 56px;
-        padding-bottom: 56px;
-    }
-
-    /* Mesmo alinhamento do FAQ em telas menores */
-    .sobre-hero-conteudo {
-        text-align: left;
-    }
-
-    .sobre-hero-conteudo .bloco-titulo {
-        margin-bottom: 16px;
-        text-align: left;
-    }
-
-    .sobre-introducao {
-        margin: 0;
-        line-height: 1.7;
-        text-align: left;
-    }
-
     .sobre-identidade {
         padding-top: 52px;
         padding-bottom: 52px;
@@ -353,11 +219,6 @@
    ========================================= */
 
 @media (max-width: 480px) {
-    .sobre-hero {
-        padding-top: 40px;
-        padding-bottom: 44px;
-    }
-
     .sobre-identidade {
         padding-top: 44px;
         padding-bottom: 44px;
@@ -373,7 +234,7 @@
         line-height: 1.8;
     }
 
-    .sobre-historia-grid {
+    .sobre-historia .grid-duplo {
         gap: 24px;
     }
 

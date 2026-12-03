@@ -4,23 +4,6 @@
     padding-bottom: 80px;
 }
 
-/* Introdução */
-.faq-intro {
-    max-width: 760px;
-    margin: 0 auto 44px;
-    text-align: center;
-}
-
-.faq-intro .bloco-titulo {
-    margin-bottom: 16px;
-}
-
-.faq-intro .bloco-texto {
-    max-width: 680px;
-    margin: 0 auto;
-    line-height: 1.7;
-}
-
 /* Lista de perguntas */
 .faq-list {
     display: flex;
@@ -286,11 +269,6 @@
         padding-bottom: 56px;
     }
 
-    .faq-intro {
-        margin-bottom: 32px;
-        text-align: left;
-    }
-
     .faq-list {
         gap: 12px;
     }
@@ -330,10 +308,6 @@
     .faq-section {
         padding-top: 40px;
         padding-bottom: 44px;
-    }
-
-    .faq-intro {
-        margin-bottom: 26px;
     }
 
     .faq-item summary {

@@ -1,0 +1,94 @@
+.ed-subitem {
+    padding-left: clamp(16px, 3vw, 32px);
+}
+
+
+/* =========================================
+   Destaque final
+   Mesmo padrão da citação de Sobre
+   ========================================= */
+
+.ed-destaque {
+    margin: 28px 0 0;
+    padding: 28px 32px;
+    border: 1px solid var(--line-blue);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+    color: var(--text);
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.85;
+}
+
+
+/* =========================================
+   Tabela do cronograma
+   ========================================= */
+
+.ed-tabela-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+}
+
+.ed-tabela {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+    line-height: 1.5;
+}
+
+.ed-tabela th,
+.ed-tabela td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line-blue);
+}
+
+.ed-tabela th {
+    font-weight: 700;
+    color: var(--blue-light);
+    background-color: color-mix(in srgb, var(--navy-dark) 55%, transparent);
+    white-space: nowrap;
+}
+
+.ed-tabela td {
+    color: var(--text-muted);
+}
+
+.ed-tabela td:first-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.ed-tabela tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================
+   Responsividade: tablets e celulares
+   ========================================= */
+
+@media (max-width: 768px) {
+    .ed-destaque {
+        padding: 24px;
+    }
+}
+
+
+/* =========================================
+   Responsividade: celulares pequenos
+   ========================================= */
+
+@media (max-width: 480px) {
+    .ed-destaque {
+        padding: 22px 18px;
+        font-size: 0.98rem;
+    }
+}

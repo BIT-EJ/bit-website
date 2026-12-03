@@ -1,35 +1,3 @@
-.servicos-hero {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: auto;
-    padding-top: 80px;
-    padding-bottom: 80px;
-    overflow: hidden;
-    background: transparent;
-}
-
-.servicos-hero-conteudo {
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.servicos-hero-conteudo .bloco-titulo {
-    margin-top: 0;
-    margin-bottom: 16px;
-    text-align: center;
-}
-
-.servicos-introducao {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto;
-    line-height: 1.7;
-    text-align: center;
-}
-
 .servicos-hero-botoes {
     display: flex;
     flex-wrap: wrap;
@@ -44,33 +12,8 @@
    Introdução fixa à esquerda, ícones à direita
    ========================================= */
 
-.servicos-tecnologias-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(40px, 8vw, 120px);
-    align-items: start;
-}
-
-.servicos-tecnologias-intro {
-    position: sticky;
-    top: calc(var(--header-height) + 32px);
-}
-
-.servicos-tecnologias-intro .bloco-titulo {
-    max-width: 520px;
-}
-
-.servicos-tecnologias-intro .bloco-texto {
-    max-width: 460px;
-    line-height: 1.85;
-}
-
+/* Usa .etiqueta (layout/pagina.css), só trocando a cor */
 .servicos-etiqueta {
-    margin-bottom: 12px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     color: var(--blue-light);
 }
 
@@ -120,59 +63,10 @@
 
 
 /* =========================================
-   Responsividade: telas médias
-   ========================================= */
-
-@media (max-width: 1100px) {
-    .servicos-tecnologias-grid {
-        gap: 40px;
-    }
-}
-
-
-/* =========================================
-   Responsividade: tablets
-   ========================================= */
-
-@media (max-width: 899px) {
-    .servicos-tecnologias-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .servicos-tecnologias-intro {
-        position: static;
-    }
-
-    .servicos-tecnologias-intro .bloco-titulo {
-        max-width: 720px;
-    }
-}
-
-
-/* =========================================
    Responsividade: tablets e celulares
    ========================================= */
 
 @media (max-width: 768px) {
-    .servicos-hero {
-        padding-top: 56px;
-        padding-bottom: 56px;
-    }
-
-    .servicos-hero-conteudo {
-        text-align: left;
-    }
-
-    .servicos-hero-conteudo .bloco-titulo {
-        text-align: left;
-    }
-
-    .servicos-introducao {
-        margin: 0;
-        text-align: left;
-    }
-
     .servicos-hero-botoes {
         justify-content: flex-start;
     }
@@ -184,11 +78,6 @@
    ========================================= */
 
 @media (max-width: 480px) {
-    .servicos-hero {
-        padding-top: 40px;
-        padding-bottom: 44px;
-    }
-
     .servicos-hero-botoes,
     .servicos-hero-botoes .btn {
         width: 100%;

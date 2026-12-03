@@ -2,23 +2,6 @@
     padding-top: clamp(64px, 8vw, 80px);
 }
 
-.equipe-intro {
-    max-width: 760px;
-    margin: 0 auto 44px;
-    text-align: center;
-}
-
-.equipe-intro .bloco-titulo {
-    margin-bottom: 16px;
-}
-
-.equipe-intro .bloco-texto {
-    max-width: 680px;
-    margin: 0 auto;
-    line-height: 1.7;
-}
-
-
 /* ==========================================================================
    Grade de integrantes
    ========================================================================== */
@@ -161,26 +144,10 @@
     }
 }
 
-/* Tablets: mesmo comportamento da introdução do FAQ */
-@media (max-width: 768px) {
-    .equipe-intro {
-        margin-bottom: 32px;
-        text-align: left;
-    }
-
-    .equipe-intro .bloco-texto {
-        margin: 0;
-    }
-}
-
 /* Celulares estreitos */
 @media (max-width: 480px) {
     .equipe-section {
         padding-top: 40px;
-    }
-
-    .equipe-intro {
-        margin-bottom: 26px;
     }
 }
 
