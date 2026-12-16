@@ -1,4 +1,26 @@
 /* =========================================
+   Espaçamento superior
+   Igual ao da página Equipe
+   ========================================= */
+
+.ct-canais {
+    padding-top: clamp(64px, 8vw, 80px);
+}
+
+@media (max-width: 480px) {
+    .ct-canais {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 380px) {
+    .ct-canais {
+        padding-top: 48px;
+    }
+}
+
+
+/* =========================================
    Canais de atendimento
    Reaproveita .cards, .card e .card-icone
    ========================================= */
