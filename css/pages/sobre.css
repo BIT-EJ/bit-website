@@ -67,26 +67,32 @@
     display: flex;
     flex-direction: column;
     gap: 0;
+    counter-reset: evento;
 }
 
 .sobre-evento {
     position: relative;
     display: grid;
-    grid-template-columns: 9px minmax(0, 1fr);
+    grid-template-columns: 14px minmax(0, 1fr);
     gap: 22px;
-    padding-bottom: 38px;
+    padding-bottom: 28px;
+    counter-increment: evento;
 }
 
 /* Linha de conexão entre os eventos */
 .sobre-evento:not(:last-child)::before {
     content: "";
     position: absolute;
-    top: 15px;
-    bottom: -6px;
-    left: 4px;
-    width: 1px;
-    background: var(--line-blue);
-    opacity: 0.8;
+    top: 44px;
+    bottom: -16px;
+    left: 6px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+        to bottom,
+        var(--blue),
+        var(--line-blue)
+    );
 }
 
 /* Último evento: sem linha abaixo */
@@ -94,43 +100,77 @@
     padding-bottom: 0;
 }
 
-/* Marcador */
+/* Marcador: anel com ponto central */
 .sobre-evento-marcador {
     position: relative;
     z-index: 1;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 6px;
+    padding-top: 24px;
 }
 
 .sobre-evento-marcador span {
+    position: relative;
     display: block;
-    width: 9px;
-    height: 9px;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
     border: 2px solid var(--blue);
     border-radius: 50%;
     background: var(--navy-dark);
-    transition: background-color 0.2s ease;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent);
 }
 
-/* Destaque ao passar o mouse */
-.sobre-evento:hover .sobre-evento-marcador span {
+.sobre-evento-marcador span::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
     background: var(--blue);
 }
 
+/* Cartão do evento */
+.sobre-evento-corpo {
+    position: relative;
+    padding: 22px 24px 24px;
+    border: 1px solid var(--line-blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+}
+
+/* Número do evento (01, 02, 03) */
+.sobre-evento-corpo::after {
+    content: counter(evento, decimal-leading-zero);
+    content: counter(evento, decimal-leading-zero) / "";
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: var(--line-blue);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+}
+
+/* Data em formato de etiqueta */
 .sobre-evento-data {
-    margin-bottom: 10px;
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border: 1px solid var(--line-blue);
+    border-radius: 999px;
+    background: var(--surface-blue);
     color: #60B9F5;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
 }
 
 .sobre-evento-corpo h3 {
     margin-bottom: 10px;
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
     font-weight: 700;
     line-height: 1.3;
 }
@@ -140,6 +180,7 @@
     font-size: 0.98rem;
     line-height: 1.85;
 }
+
 
 /* =========================================
    Responsividade: tablets e celulares
@@ -157,12 +198,12 @@
     }
 
     .sobre-evento {
-        gap: 19px;
-        padding-bottom: 32px;
+        gap: 18px;
+        padding-bottom: 24px;
     }
 
-    .sobre-evento:not(:last-child)::before {
-        bottom: -6px;
+    .sobre-evento-corpo {
+        padding: 20px 20px 22px;
     }
 }
 
@@ -181,18 +222,26 @@
     }
 
     .sobre-evento {
-        grid-template-columns: 9px minmax(0, 1fr);
-        gap: 16px;
-        padding-bottom: 30px;
+        gap: 14px;
+        padding-bottom: 20px;
     }
 
     .sobre-evento-marcador {
-        padding-top: 6px;
+        padding-top: 22px;
     }
 
-    .sobre-evento-marcador span {
-        width: 8px;
-        height: 8px;
+    .sobre-evento:not(:last-child)::before {
+        top: 42px;
+    }
+
+    .sobre-evento-corpo {
+        padding: 18px 16px 20px;
+    }
+
+    .sobre-evento-corpo::after {
+        top: 14px;
+        right: 16px;
+        font-size: 1.3rem;
     }
 
     .sobre-evento-corpo h3 {
@@ -201,15 +250,5 @@
 
     .sobre-evento-corpo > p:last-child {
         font-size: 0.94rem;
-    }
-}
-
-/* =========================================
-   Acessibilidade e movimento reduzido
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    .sobre-evento-marcador span {
-        transition: none;
     }
 }
