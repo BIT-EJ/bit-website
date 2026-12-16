@@ -144,6 +144,32 @@
     }
 }
 
+/* Professor: centralizado, sozinho na primeira linha.
+   A largura é a de uma coluna da grade, para ficar do
+   mesmo tamanho dos cards dos alunos. */
+@media (min-width: 1024px) {
+    .equipe-grid {
+        --equipe-colunas: 3;
+        --equipe-gap: 28px;
+    }
+
+    .equipe-card-professor {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(
+            (100% - (var(--equipe-colunas) - 1) * var(--equipe-gap))
+            / var(--equipe-colunas)
+        );
+    }
+}
+
+@media (min-width: 1400px) {
+    .equipe-grid {
+        --equipe-colunas: 4;
+        --equipe-gap: 32px;
+    }
+}
+
 /* Celulares estreitos */
 @media (max-width: 480px) {
     .equipe-section {
