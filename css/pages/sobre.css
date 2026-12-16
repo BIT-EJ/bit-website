@@ -67,32 +67,25 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    counter-reset: evento;
 }
 
 .sobre-evento {
     position: relative;
     display: grid;
-    grid-template-columns: 14px minmax(0, 1fr);
-    gap: 22px;
-    padding-bottom: 28px;
-    counter-increment: evento;
+    grid-template-columns: 10px minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 44px;
 }
 
 /* Linha de conexão entre os eventos */
 .sobre-evento:not(:last-child)::before {
     content: "";
     position: absolute;
-    top: 44px;
-    bottom: -16px;
-    left: 6px;
-    width: 2px;
-    border-radius: 2px;
-    background: linear-gradient(
-        to bottom,
-        var(--blue),
-        var(--line-blue)
-    );
+    top: 18px;
+    bottom: -4px;
+    left: 4.5px;
+    width: 1px;
+    background: var(--line-blue);
 }
 
 /* Último evento: sem linha abaixo */
@@ -100,72 +93,31 @@
     padding-bottom: 0;
 }
 
-/* Marcador: anel com ponto central */
+/* Marcador: ponto simples */
 .sobre-evento-marcador {
     position: relative;
     z-index: 1;
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 24px;
+    padding-top: 6px;
 }
 
 .sobre-evento-marcador span {
-    position: relative;
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     flex-shrink: 0;
-    border: 2px solid var(--blue);
-    border-radius: 50%;
-    background: var(--navy-dark);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent);
-}
-
-.sobre-evento-marcador span::after {
-    content: "";
-    position: absolute;
-    inset: 2px;
     border-radius: 50%;
     background: var(--blue);
 }
 
-/* Cartão do evento */
-.sobre-evento-corpo {
-    position: relative;
-    padding: 22px 24px 24px;
-    border: 1px solid var(--line-blue);
-    border-radius: var(--radius);
-    background: var(--surface-blue);
-}
-
-/* Número do evento (01, 02, 03) */
-.sobre-evento-corpo::after {
-    content: counter(evento, decimal-leading-zero);
-    content: counter(evento, decimal-leading-zero) / "";
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    color: var(--line-blue);
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.02em;
-}
-
-/* Data em formato de etiqueta */
 .sobre-evento-data {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 4px 12px;
-    border: 1px solid var(--line-blue);
-    border-radius: 999px;
-    background: var(--surface-blue);
+    margin-bottom: 8px;
     color: #60B9F5;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    line-height: 1.5;
+    letter-spacing: 0.035em;
 }
 
 .sobre-evento-corpo h3 {
@@ -198,12 +150,8 @@
     }
 
     .sobre-evento {
-        gap: 18px;
-        padding-bottom: 24px;
-    }
-
-    .sobre-evento-corpo {
-        padding: 20px 20px 22px;
+        gap: 20px;
+        padding-bottom: 36px;
     }
 }
 
@@ -222,26 +170,8 @@
     }
 
     .sobre-evento {
-        gap: 14px;
-        padding-bottom: 20px;
-    }
-
-    .sobre-evento-marcador {
-        padding-top: 22px;
-    }
-
-    .sobre-evento:not(:last-child)::before {
-        top: 42px;
-    }
-
-    .sobre-evento-corpo {
-        padding: 18px 16px 20px;
-    }
-
-    .sobre-evento-corpo::after {
-        top: 14px;
-        right: 16px;
-        font-size: 1.3rem;
+        gap: 16px;
+        padding-bottom: 32px;
     }
 
     .sobre-evento-corpo h3 {
