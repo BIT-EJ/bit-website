@@ -239,8 +239,10 @@
     text-align: center;
 }
 
+/* Sem margem inferior: o .bloco-acao já centraliza o texto na
+   vertical e já tem gap, e a margem empurrava o texto para cima */
 .faq-cta > p {
-    margin-bottom: 20px;
+    margin: 0;
     line-height: 1.7;
 }
 
