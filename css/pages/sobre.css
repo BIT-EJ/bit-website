@@ -4,7 +4,6 @@
     align-items: center;
 }
 
-
 /* =========================================
    Quem somos
    ========================================= */
@@ -48,46 +47,6 @@
     line-height: 1.9;
     text-align: center;
 }
-
-
-/* =========================================
-   Citação
-   ========================================= */
-
-.sobre-citacao {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: none;
-    margin: 36px auto 0;
-    padding: 28px 32px;
-    border: 1px solid var(--line-blue);
-    border-radius: var(--radius);
-    background: var(--surface-blue);
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.sobre-citacao-marca {
-    display: block;
-    margin-bottom: 8px;
-    color: #60B9F5;
-    font-size: 2.8rem;
-    font-weight: 700;
-    line-height: 0.8;
-}
-
-.sobre-citacao p {
-    width: 100%;
-    max-width: none;
-    color: var(--text);
-    font-size: 1.05rem;
-    font-weight: 500;
-    line-height: 1.85;
-}
-
 
 /* =========================================
    Nossa história
@@ -182,7 +141,6 @@
     line-height: 1.85;
 }
 
-
 /* =========================================
    Responsividade: tablets e celulares
    ========================================= */
@@ -198,11 +156,6 @@
         font-size: 1rem;
     }
 
-    .sobre-citacao {
-        margin-top: 28px;
-        padding: 24px;
-    }
-
     .sobre-evento {
         gap: 19px;
         padding-bottom: 32px;
@@ -213,7 +166,6 @@
     }
 }
 
-
 /* =========================================
    Responsividade: celulares pequenos
    ========================================= */
@@ -222,16 +174,6 @@
     .sobre-identidade {
         padding-top: 44px;
         padding-bottom: 44px;
-    }
-
-    .sobre-citacao {
-        margin-top: 24px;
-        padding: 22px 18px;
-    }
-
-    .sobre-citacao p {
-        font-size: 0.98rem;
-        line-height: 1.8;
     }
 
     .sobre-historia .grid-duplo {
@@ -261,7 +203,6 @@
         font-size: 0.94rem;
     }
 }
-
 
 /* =========================================
    Acessibilidade e movimento reduzido
