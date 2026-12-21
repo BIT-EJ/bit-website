@@ -1,22 +1,33 @@
-/* =========================================
-   Espaçamento superior
-   Igual ao da página Equipe
-   ========================================= */
-
-.pj-projetos {
-    padding-top: clamp(64px, 8vw, 80px);
+.pj-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: auto;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    overflow: hidden;
+    background: transparent;
 }
 
-@media (max-width: 480px) {
-    .pj-projetos {
-        padding-top: 40px;
-    }
+.pj-hero-conteudo {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
 }
 
-@media (max-width: 380px) {
-    .pj-projetos {
-        padding-top: 48px;
-    }
+.pj-hero-conteudo .bloco-titulo {
+    margin-top: 0;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.pj-introducao {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.7;
+    text-align: center;
 }
 
 
@@ -24,6 +35,12 @@
    Lista de projetos
    Reaproveita .card do style.css
    ========================================= */
+
+.pj-projetos {
+    position: relative;
+    padding-top: clamp(40px, 6vw, 72px);
+    background: transparent;
+}
 
 .pj-grid {
     display: grid;
@@ -86,8 +103,12 @@
     padding-inline: 8px;
 }
 
-.pj-corpo .etiqueta {
-    margin-bottom: 0;
+.pj-categoria {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #60B9F5;
 }
 
 .pj-corpo h3 {
@@ -96,7 +117,7 @@
     color: var(--text);
 }
 
-.pj-corpo > p:not(.etiqueta) {
+.pj-corpo > p:not(.pj-categoria) {
     line-height: 1.75;
 }
 
@@ -132,10 +153,42 @@
 
 
 /* =========================================
+   Responsividade: tablets e celulares
+   ========================================= */
+
+@media (max-width: 768px) {
+    .pj-hero {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    /* Mesmo alinhamento de Sobre em telas menores */
+    .pj-hero-conteudo {
+        text-align: left;
+    }
+
+    .pj-hero-conteudo .bloco-titulo {
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    .pj-introducao {
+        margin: 0;
+        text-align: left;
+    }
+}
+
+
+/* =========================================
    Responsividade: celulares pequenos
    ========================================= */
 
 @media (max-width: 480px) {
+    .pj-hero {
+        padding-top: 40px;
+        padding-bottom: 44px;
+    }
+
     .pj-corpo .btn {
         width: 100%;
     }

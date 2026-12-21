@@ -4,6 +4,23 @@
     padding-bottom: 80px;
 }
 
+/* Introdução */
+.faq-intro {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.faq-intro .bloco-titulo {
+    margin-bottom: 16px;
+}
+
+.faq-intro .bloco-texto {
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
 /* Lista de perguntas */
 .faq-list {
     display: flex;
@@ -239,10 +256,8 @@
     text-align: center;
 }
 
-/* Sem margem inferior: o .bloco-acao já centraliza o texto na
-   vertical e já tem gap, e a margem empurrava o texto para cima */
 .faq-cta > p {
-    margin: 0;
+    margin-bottom: 20px;
     line-height: 1.7;
 }
 
@@ -269,6 +284,11 @@
     .faq-section {
         padding-top: 56px;
         padding-bottom: 56px;
+    }
+
+    .faq-intro {
+        margin-bottom: 32px;
+        text-align: left;
     }
 
     .faq-list {
@@ -310,6 +330,10 @@
     .faq-section {
         padding-top: 40px;
         padding-bottom: 44px;
+    }
+
+    .faq-intro {
+        margin-bottom: 26px;
     }
 
     .faq-item summary {

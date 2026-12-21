@@ -28,8 +28,87 @@
     <meta name="twitter:image" content="/assets/images/logo.png">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/main.css">
-    <link rel="stylesheet" href="/css/pages/projetos.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/projetos.css">
+
+    <!-- ícone animado do menu mobile -->
+    <style>
+        .menu-toggle {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .menu-toggle:hover,
+        .menu-toggle:focus {
+            background: none;
+        }
+
+        .menu-icon {
+            position: relative;
+            display: block;
+            width: 24px;
+            height: 18px;
+        }
+
+        .menu-icon b {
+            position: absolute;
+            left: 0;
+            width: 24px;
+            height: 3px;
+            border-radius: 8px;
+            background: currentColor;
+        }
+
+        .menu-icon b:nth-child(1) {
+            top: 0;
+        }
+
+        .menu-icon b:nth-child(2) {
+            top: 50%;
+        }
+
+        .menu-icon b:nth-child(3) {
+            top: 100%;
+        }
+
+        /* ==================== INÍCIO: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
+        @media (max-width: 900px) {
+            .nav {
+                display: flex !important;
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                visibility: hidden;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                transform: translateY(-8px);
+                transition:
+                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.16s ease,
+                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 0.22s;
+            }
+
+            .nav.aberto {
+                max-height: 500px;
+                opacity: 1;
+                visibility: visible;
+                padding-top: 1rem !important;
+                padding-bottom: 1.5rem !important;
+                transform: translateY(0);
+                transition:
+                    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.16s ease,
+                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 0s;
+            }
+        }
+        /* ==================== FIM: ANIMAÇÃO DO MENU SUSPENSO MOBILE ==================== */
+    </style>
 </head>
 
 <body>
@@ -66,29 +145,41 @@
             <nav class="nav" id="menu" aria-label="Menu principal">
                 <a href="/sobre" class="nav-link">Sobre</a>
                 <a href="/servicos" class="nav-link">Serviços</a>
-                <a href="/projetos" class="nav-link">Projetos</a>
+                <a href="/projetos"
+                   class="nav-link"
+                   aria-current="page">Projetos</a>
                 <a href="/equipe" class="nav-link">Equipe</a>
-                <a href="/blog" class="nav-link">Blog</a>
                 <a href="/faq" class="nav-link">FAQ</a>
                 <a href="/processo-seletivo" class="nav-link">Processo seletivo</a>
-                <a href="/contato" class="btn btn-primary btn-sm">Fale conosco</a>
+
+                <a href="/contato" class="btn btn-primary btn-sm">
+                    Fale conosco
+                </a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- CONTEÚDO -->
-        <section class="bloco pj-projetos" id="inicio">
+        <!-- APRESENTAÇÃO -->
+        <section class="bloco pj-hero" id="inicio">
             <div class="container">
-                <!-- Introdução -->
-                <div class="intro-secao">
+                <div class="pj-hero-conteudo">
                     <h1 class="bloco-titulo">
                         Nossos projetos
                     </h1>
 
-                    <p class="bloco-texto">
+                    <p class="bloco-texto pj-introducao">
                         Veja alguns dos projetos que a BIT já desenvolveu ou está desenvolvendo. Cada um nasceu de uma necessidade real e foi construído por estudantes de Ciência da Computação da UNIOESTE.
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section class="bloco pj-projetos" id="projetos">
+            <div class="container">
+                <div class="separador">
+                    <span>Projetos realizados</span>
                 </div>
 
                 <div class="pj-grid">
@@ -103,7 +194,7 @@
                         </div>
 
                         <div class="pj-corpo">
-                            <p class="etiqueta">Suporte e manutenção de software</p>
+                            <p class="pj-categoria">Suporte e manutenção de software</p>
 
                             <h3>PEL UNIOESTE</h3>
 
@@ -138,7 +229,7 @@
                         </div>
 
                         <div class="pj-corpo">
-                            <p class="etiqueta">Desenvolvimento de sistemas</p>
+                            <p class="pj-categoria">Desenvolvimento de sistemas</p>
 
                             <h3>CEAPAC</h3>
 
@@ -171,7 +262,7 @@
                         </div>
 
                         <div class="pj-corpo">
-                            <p class="etiqueta">Desenvolvimento de websites</p>
+                            <p class="pj-categoria">Desenvolvimento de websites</p>
 
                             <h3>SEMINC UNIOESTE</h3>
 
