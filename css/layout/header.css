@@ -94,7 +94,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .menu-toggle {
     display: none;
   }
@@ -151,7 +151,7 @@
 .menu-icon b:nth-child(3) { top: 100%; }
 
 /* Animação do menu suspenso no celular */
-@media (max-width: 899px) {
+@media (max-width: 999px) {
   .nav {
     display: flex !important;
     max-height: 0;
