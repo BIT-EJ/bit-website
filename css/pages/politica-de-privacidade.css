@@ -1,0 +1,48 @@
+/* =========================================
+   Canais de atendimento
+   Mesmo padrão da citação de Sobre
+   ========================================= */
+
+.pp-contato {
+    margin-top: 28px;
+    padding: 24px 32px;
+    border: 1px solid var(--line-blue);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+}
+
+.doc-secao .pp-contato p {
+    margin-top: 0;
+    line-height: 1.7;
+}
+
+.doc-secao .pp-contato p + p {
+    margin-top: 8px;
+}
+
+.doc-secao .pp-contato p:first-child {
+    color: var(--text);
+}
+
+
+/* =========================================
+   Responsividade: tablets e celulares
+   ========================================= */
+
+@media (max-width: 768px) {
+    .pp-contato {
+        padding: 22px 24px;
+    }
+}
+
+
+/* =========================================
+   Responsividade: celulares pequenos
+   ========================================= */
+
+@media (max-width: 480px) {
+    .pp-contato {
+        padding: 20px 18px;
+    }
+}

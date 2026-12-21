@@ -1,0 +1,25 @@
+/* ==========================================================================
+   main.css — CSS compartilhado por todas as páginas
+   Carregue antes do CSS da página (css/pages/*.css)
+   ========================================================================== */
+
+/* Base */
+@import url("base/fonts.css");
+@import url("base/variables.css");
+@import url("base/reset.css");
+
+/* Layout */
+@import url("layout/container.css");
+@import url("layout/header.css");
+@import url("layout/footer.css");
+@import url("layout/pagina.css");
+@import url("layout/grid-duplo.css");
+
+/* Componentes */
+@import url("components/buttons.css");
+@import url("components/cards.css");
+@import url("components/bloco-acao.css");
+@import url("components/documento.css");
+
+/* Acessibilidade (por último, para valer sobre todo o resto) */
+@import url("base/acessibilidade.css");

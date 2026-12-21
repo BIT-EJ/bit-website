@@ -1,0 +1,85 @@
+.ps-intro .bloco-titulo {
+    line-height: 1.15;
+}
+
+/* =========================================
+   Cartão de conteúdo
+   Mesmo padrão da citação de Sobre
+   ========================================= */
+
+.ps-conteudo {
+    width: 100%;
+}
+
+.ps-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px 32px;
+    border: 1px solid var(--line-blue);
+    border-radius: var(--radius);
+    background: var(--surface-blue);
+    box-sizing: border-box;
+}
+
+.ps-card p {
+    width: 100%;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.85;
+}
+
+.ps-card p:first-child {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.ps-card .btn {
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   Botão desativado (inscrições encerradas)
+   ========================================= */
+
+.btn-desativado {
+    background-color: color-mix(in srgb, var(--white) 12%, transparent);
+    border-color: color-mix(in srgb, var(--white) 20%, transparent);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* =========================================
+   Responsividade: tablets e celulares
+   ========================================= */
+
+@media (max-width: 768px) {
+    .ps-card {
+        padding: 24px;
+    }
+}
+
+
+/* =========================================
+   Responsividade: celulares pequenos
+   ========================================= */
+
+@media (max-width: 480px) {
+    .ps-card {
+        padding: 22px 18px;
+    }
+
+    .ps-card p {
+        font-size: 0.98rem;
+        line-height: 1.8;
+    }
+
+    .ps-card .btn {
+        width: 100%;
+    }
+}

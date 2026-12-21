@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Estruturas repetidas nas páginas internas
+   ========================================================================== */
+
+/* Seção de conteúdo logo abaixo do hero */
+.secao-pagina {
+    position: relative;
+    padding-top: clamp(40px, 6vw, 72px);
+    background: transparent;
+}
+
+
+/* =========================================
+   Hero das páginas internas
+   Antes: .sobre-hero, .ct-hero, .ed-hero, .pp-hero,
+   .pj-hero, .servicos-hero e .ps-hero
+   ========================================= */
+
+.pagina-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: auto;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.pagina-hero-conteudo {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pagina-hero-conteudo .bloco-titulo {
+    margin-top: 0;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.pagina-introducao {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* =========================================
+   Introdução de seção (título + texto centralizados)
+   Antes: .faq-intro e .equipe-intro
+   ========================================= */
+
+.intro-secao {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.intro-secao .bloco-titulo {
+    margin-bottom: 16px;
+}
+
+.intro-secao .bloco-texto {
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   Etiqueta (texto pequeno acima dos títulos)
+   Antes: .sobre-historia-etiqueta, .ed-etiqueta,
+   .pp-etiqueta, .ps-etiqueta e .pj-categoria
+   ========================================= */
+
+.etiqueta {
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #60B9F5;
+}
+
+
+/* =========================================
+   Responsividade
+   ========================================= */
+
+@media (max-width: 768px) {
+    .pagina-hero {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .pagina-hero-conteudo {
+        text-align: left;
+    }
+
+    .pagina-hero-conteudo .bloco-titulo {
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    .pagina-introducao {
+        margin: 0;
+        text-align: left;
+    }
+
+    .intro-secao {
+        margin-bottom: 32px;
+        text-align: left;
+    }
+
+    .intro-secao .bloco-texto {
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagina-hero {
+        padding-top: 40px;
+        padding-bottom: 44px;
+    }
+
+    .intro-secao {
+        margin-bottom: 26px;
+    }
+}

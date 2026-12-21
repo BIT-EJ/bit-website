@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrada e Saída #03</title>
+<meta name="description" content="Aprenda as funões de entrada e saída da linguagem C (aula 03)">
+<style>
+:root{--bg:#fff;--tx:#1f2328;--mu:#59636e;--ln:#d8dee4;--sf:#f3f4f6;--lk:#0969da;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--tx:#e6edf3;--mu:#9198a1;--ln:#30363d;--sf:#1c2128;--lk:#58a6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1.0625rem/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Ubuntu,sans-serif}
+main{max-width:48rem;margin:auto;padding:2.5rem 1.25rem 4rem;overflow-wrap:break-word}
+h1,h2,h3,h4,h5{line-height:1.25;margin:2em 0 .6em}h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.3rem}h4,h5{font-size:1.08rem}
+header h1{font-size:2.4rem;margin:.2em 0 .4em}.meta,.lead{color:var(--mu)}.meta{font-size:.9rem}.lead{font-size:1.15rem}
+a{color:var(--lk)}img{display:block;max-width:100%;height:auto;margin:1.5rem auto;border-radius:6px}
+code{font-family:ui-monospace,Consolas,'Ubuntu Mono',monospace;font-size:.9em;background:var(--sf);padding:.15em .35em;border-radius:4px}
+pre{background:#0d1117;color:#e6edf3;padding:1rem;border-radius:8px;border:1px solid var(--ln);overflow-x:auto;line-height:1.5}pre code{background:none;padding:0}
+blockquote{margin:1.5em 0;padding:0 1em;border-left:4px solid var(--ln);color:var(--mu)}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--ln);padding:.5em .8em}th{background:var(--sf)}
+hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:3rem}.tags span{background:var(--sf);padding:.1em .7em;border-radius:99px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">04/12/2024 | Eric Santos | Tutoriais</p>
+<h1>Entrada e Saída #03</h1>
+<p class="lead">Aprenda as funões de entrada e saída da linguagem C (aula 03)</p>
+<img referrerpolicy="no-referrer" src="https://www.devmedia.com.br/arquivos/Artigos/40748/leia_escreva.png" alt="Exemplo de entrada e saída">
+</header>
+<article>
+<h2><a name=""></a>Funções Básicas de Entrada e Saída em C</h2>
+<p><img referrerpolicy="no-referrer" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9YnBeD7F9-a8N_FwSYBiXQGHdCuaXei1d7A&amp;s" alt="Entrada e Saída em C" /></p>
+<p>Nesta aula, vamos explorar as funções básicas de entrada e saída na linguagem C, focando principalmente em <code>scanf()</code> e <code>printf()</code>. Estas funções são fundamentais para interagir com o usuário, permitindo que você receba dados e exiba resultados.</p>
+<h3>Funções de Saída: printf()</h3>
+<p>A função <code>printf()</code> é utilizada para exibir texto na tela. Você pode formatar a saída de várias maneiras, incluindo a inserção de variáveis no texto.</p>
+<h4>Exemplo de uso do printf():</h4>
+<pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Sua idade eh: %d anos.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">idade</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p>Caso não tenha ficado claro a declaração da variável idade, você pode retornar para a segunda aula postada no meu blog.</p>
+<p>Neste exemplo, %d é um especificador de formato que indica que uma variável do tipo inteiro será inserida no texto. Mas se fosse uma variável do tipo float seria %f, para caracteres %c.</p>
+<p>No código acima, será exibido na tela &quot;Sua idade é 30 anos&quot; e uma quebra de linha.</p>
+<p>Uma caracteristica muito interessante do printf() é que você pode e em alguns casos deve limitar a quantidade de casas decimais exibidas como pode ser visto abaixo:</p>
+<pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">nota1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">nota2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">media</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">nota1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nota2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Sua media final eh: %.2f.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">media</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p>Perceba que a média, dada pela soma das duas notas e divisão por dois, é printada na aplicação. Porém, prestando bem atenção o formatador da variável no printf() não é somente um %f mas um %.2f, a inclusão de .2 limita a exibição do valor para duas casas decimais. Se fosse %.3f, três casas decimais e assim por diante. Então no caso, pode se afirmar que a saída final do programa será &quot;Sua media final eh: 8.50&quot; somado de uma quebra de linha.</p>
+<h3>Funções de Entrada: scanf()</h3>
+<p>A função <code>scanf()</code> é utilizada para receber dados do usuário. Ela lê a entrada padrão (geralmente o teclado) e armazena o valor nas variáveis especificadas.</p>
+<h4>Exemplo de uso do scanf():</h4>
+<pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idade</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Digite sua idade: "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">idade</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Você tem %d anos.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">idade</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p>Note que usamos o operador &amp; antes da variável idade. Isso é necessário porque scanf() precisa do endereço da variável para armazenar o valor lido.</p>
+<p>Não se preocupe quanto a utilização do &amp;, será abordado mais para frente quando estudarmos ponteiros!</p>
+<p>No código acima é declarado uma variável idade que será atribuido a ela o valor que o usuário digitar. Se o usuário digitar 20, o programara &quot;printará&quot; no fim &quot;Você tem 20 anos.&quot; junto de uma quebra de linha.</p>
+<h3>Prática com pequenos programas</h3>
+<p>Muito bem, parabéns por chegar até aqui. Agora chegou a hora de por a mão na massa.</p>
+<p>Aqui estão três sugestões de programas simples que você pode implementar para praticar:</p>
+<ol>
+<li><strong>Calculadora Simples</strong>: Um programa que recebe dois números flutuantes e realiza a soma, subtração, multiplicação e divisão.</li>
+</ol>
+<p>Exemplo de execução:</p>
+<pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">primeiro</span><span class="w"> </span><span class="n">numero</span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="n">Digite</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">segundo</span><span class="w"> </span><span class="n">numero</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="nl">Soma</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
+<span class="nl">Subtracao</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
+<span class="nl">Multiplicacao</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
+<span class="nl">Divisao</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
+</code></pre>
+<p>O programa deve se comportar como visto acima, atente-se as quebras de linhas e ao tipo dos dados que estão sendo lidos, nesse caso floats.</p>
+<ol start="2">
+<li><strong>Programa de Média</strong>: Um programa que solicita ao usuário três notas (valores não inteiros) e calcula a média.</li>
+</ol>
+<p>Exemplo de execução:</p>
+<pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">primeira</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mf">8.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">segunda</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">terceira</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mf">9.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="n">A</span><span class="w"> </span><span class="n">media</span><span class="w"> </span><span class="n">eh</span><span class="w"> </span><span class="mf">9.00</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
+</code></pre>
+<ol start="3">
+<li><strong>Cálculo de IMC</strong>: Um programa que recebe a altura e o peso do usuário e calcula o Índice de Massa Corporal (IMC).</li>
+</ol>
+<p>Onde <code>IMC = peso (em kg) / (altura * altura)</code></p>
+<p>Exemplo de execução:</p>
+<pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">seu</span><span class="w"> </span><span class="n">peso</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">kg</span><span class="o">:</span><span class="w"> </span><span class="mf">85.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="n">Digite</span><span class="w"> </span><span class="n">sua</span><span class="w"> </span><span class="n">altura</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">metros</span><span class="o">:</span><span class="w"> </span><span class="mf">1.91</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+<span class="n">Seu</span><span class="w"> </span><span class="n">IMC</span><span class="w"> </span><span class="n">eh</span><span class="o">:</span><span class="w"> </span><span class="mf">23.43</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
+</code></pre>
+<p>Sinta-se à vontade para mandar os exercícios ou dúvidas no meu e-mail (<a href="mailto:ericklaus16@gmail.com">ericklaus16@gmail.com</a>).</p>
+<h3>Conclusão</h3>
+<p>Parabéns! Agora você conhece as funções básicas de entrada e saída na linguagem C e já pode criar programas interativos simples. No próximo tutorial, vamos explorar os conceitos de estruturas condicionais.</p>
+</article>
+<footer class="tags"><span>tutorial</span><span>programacao</span><span>C</span></footer>
+</main>
+</body>
+</html>
