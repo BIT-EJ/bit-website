@@ -1,13 +1,5 @@
 [
   {
-    "slug": "teste",
-    "tag": "teste",
-    "name": "teste",
-    "description": "teste.",
-    "date": "2023-12-28",
-    "author": "teste"
-  },
-  {
     "slug": "introducao_a_programacao_03",
     "tag": "Tutoriais",
     "name": "Entrada e Saída #03",
