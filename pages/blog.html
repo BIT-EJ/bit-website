@@ -225,7 +225,7 @@
         // Lista artigos
         (async () => {
           const grid = document.getElementById('lista-artigos');
-          const res = await fetch('blog/lista.json');
+          const res = await fetch('/pages/blog/lista.json');
           const posts = await res.json();
 
           posts.sort((a, b) => b.date.localeCompare(a.date));
