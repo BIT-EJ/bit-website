@@ -1,42 +1,97 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrada e Saída #03</title>
-<meta name="description" content="Aprenda as funões de entrada e saída da linguagem C (aula 03)">
-<style>
-:root{--bg:#fff;--tx:#1f2328;--mu:#59636e;--ln:#d8dee4;--sf:#f3f4f6;--lk:#0969da;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--tx:#e6edf3;--mu:#9198a1;--ln:#30363d;--sf:#1c2128;--lk:#58a6ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1.0625rem/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Ubuntu,sans-serif}
-main{max-width:48rem;margin:auto;padding:2.5rem 1.25rem 4rem;overflow-wrap:break-word}
-h1,h2,h3,h4,h5{line-height:1.25;margin:2em 0 .6em}h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.3rem}h4,h5{font-size:1.08rem}
-header h1{font-size:2.4rem;margin:.2em 0 .4em}.meta,.lead{color:var(--mu)}.meta{font-size:.9rem}.lead{font-size:1.15rem}
-a{color:var(--lk)}img{display:block;max-width:100%;height:auto;margin:1.5rem auto;border-radius:6px}
-code{font-family:ui-monospace,Consolas,'Ubuntu Mono',monospace;font-size:.9em;background:var(--sf);padding:.15em .35em;border-radius:4px}
-pre{background:#0d1117;color:#e6edf3;padding:1rem;border-radius:8px;border:1px solid var(--ln);overflow-x:auto;line-height:1.5}pre code{background:none;padding:0}
-blockquote{margin:1.5em 0;padding:0 1em;border-left:4px solid var(--ln);color:var(--mu)}
-.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--ln);padding:.5em .8em}th{background:var(--sf)}
-hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:3rem}.tags span{background:var(--sf);padding:.1em .7em;border-radius:99px;font-size:.85rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Entrada e Saída #03 | BIT</title>
+    <meta name="description" content="Aprenda as funões de entrada e saída da linguagem C (aula 03)">
+    <meta name="author" content="Eric Santos">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="canonical" href="https://www.bitej.com.br/blog/introducao_a_programacao_03">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.bitej.com.br/blog/introducao_a_programacao_03">
+    <meta property="og:title" content="Entrada e Saída #03 | BIT">
+    <meta property="og:description" content="Aprenda as funões de entrada e saída da linguagem C (aula 03)">
+    <meta property="og:image" content="/assets/images/logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Entrada e Saída #03 | BIT">
+    <meta name="twitter:description" content="Aprenda as funões de entrada e saída da linguagem C (aula 03)">
+    <meta name="twitter:image" content="/assets/images/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/blog-artigo.css">
 </head>
-<body>
-<main>
-<header>
-<p class="meta">04/12/2024 | Eric Santos | Tutoriais</p>
-<h1>Entrada e Saída #03</h1>
-<p class="lead">Aprenda as funões de entrada e saída da linguagem C (aula 03)</p>
-<img referrerpolicy="no-referrer" src="https://www.devmedia.com.br/arquivos/Artigos/40748/leia_escreva.png" alt="Exemplo de entrada e saída">
-</header>
-<article>
-<h2><a name=""></a>Funções Básicas de Entrada e Saída em C</h2>
-<p><img referrerpolicy="no-referrer" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9YnBeD7F9-a8N_FwSYBiXQGHdCuaXei1d7A&amp;s" alt="Entrada e Saída em C" /></p>
-<p>Nesta aula, vamos explorar as funções básicas de entrada e saída na linguagem C, focando principalmente em <code>scanf()</code> e <code>printf()</code>. Estas funções são fundamentais para interagir com o usuário, permitindo que você receba dados e exiba resultados.</p>
-<h3>Funções de Saída: printf()</h3>
-<p>A função <code>printf()</code> é utilizada para exibir texto na tela. Você pode formatar a saída de várias maneiras, incluindo a inserção de variáveis no texto.</p>
-<h4>Exemplo de uso do printf():</h4>
-<pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<body class="pagina-artigo">
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo" aria-label="BIT - Página inicial">
+                <svg class="logo-icon"
+                     viewBox="0 0 181 222"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <path fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M92.5 119L0.5 64.5V168L92.5 221.5V203V119ZM75.5 142.5L40.5 122.5V161.5L75.5 181.5V142.5Z"
+                          fill="#0A70B8"/>
+                    <path d="M136.5 27.5L45.5 87.5L0.5 60.5L95.5 0.5L136.5 27.5Z"
+                          fill="#0A70B8"/>
+                    <path d="M181 58L139 29L48.5 88.5L95.5 117L121.5 98.5V205.5L151.5 184.5V77.5L181 58Z"
+                          fill="#57585A"/>
+                </svg>
+
+                <span class="logo-text">BIT</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                <span class="menu-icon" data="hamburger-menu" aria-hidden="true">
+                    <b></b>
+                    <b></b>
+                    <b></b>
+                </span>
+            </button>
+
+            <nav class="nav" id="menu" aria-label="Menu principal">
+                <a href="/sobre" class="nav-link">Sobre</a>
+                <a href="/servicos" class="nav-link">Serviços</a>
+                <a href="/projetos" class="nav-link">Projetos</a>
+                <a href="/equipe" class="nav-link">Equipe</a>
+                <a href="/blog" class="nav-link">Blog</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <a href="/processo-seletivo" class="nav-link">Processo seletivo</a>
+                <a href="/contato" class="btn btn-primary btn-sm">Fale conosco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="artigo" id="inicio">
+        <!-- CONTEÚDO -->
+        <header>
+            <p class="meta">04/12/2024 | Eric Santos | Tutoriais</p>
+            <h1>Entrada e Saída #03</h1>
+            <p class="lead">Aprenda as funões de entrada e saída da linguagem C (aula 03)</p>
+            <img referrerpolicy="no-referrer" src="https://www.devmedia.com.br/arquivos/Artigos/40748/leia_escreva.png" alt="Exemplo de entrada e saída">
+        </header>
+        <article>
+            <h2><a name=""></a>Funções Básicas de Entrada e Saída em C</h2>
+            <p><img referrerpolicy="no-referrer" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9YnBeD7F9-a8N_FwSYBiXQGHdCuaXei1d7A&amp;s" alt="Entrada e Saída em C" /></p>
+            <p>Nesta aula, vamos explorar as funções básicas de entrada e saída na linguagem C, focando principalmente em <code>scanf()</code> e <code>printf()</code>. Estas funções são fundamentais para interagir com o usuário, permitindo que você receba dados e exiba resultados.</p>
+            <h3>Funções de Saída: printf()</h3>
+            <p>A função <code>printf()</code> é utilizada para exibir texto na tela. Você pode formatar a saída de várias maneiras, incluindo a inserção de variáveis no texto.</p>
+            <h4>Exemplo de uso do printf():</h4>
+            <pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
@@ -44,11 +99,11 @@ hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre>
-<p>Caso não tenha ficado claro a declaração da variável idade, você pode retornar para a segunda aula postada no meu blog.</p>
-<p>Neste exemplo, %d é um especificador de formato que indica que uma variável do tipo inteiro será inserida no texto. Mas se fosse uma variável do tipo float seria %f, para caracteres %c.</p>
-<p>No código acima, será exibido na tela &quot;Sua idade é 30 anos&quot; e uma quebra de linha.</p>
-<p>Uma caracteristica muito interessante do printf() é que você pode e em alguns casos deve limitar a quantidade de casas decimais exibidas como pode ser visto abaixo:</p>
-<pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+            <p>Caso não tenha ficado claro a declaração da variável idade, você pode retornar para a segunda aula postada no meu blog.</p>
+            <p>Neste exemplo, %d é um especificador de formato que indica que uma variável do tipo inteiro será inserida no texto. Mas se fosse uma variável do tipo float seria %f, para caracteres %c.</p>
+            <p>No código acima, será exibido na tela &quot;Sua idade é 30 anos&quot; e uma quebra de linha.</p>
+            <p>Uma caracteristica muito interessante do printf() é que você pode e em alguns casos deve limitar a quantidade de casas decimais exibidas como pode ser visto abaixo:</p>
+            <pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">nota1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
@@ -58,11 +113,11 @@ hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre>
-<p>Perceba que a média, dada pela soma das duas notas e divisão por dois, é printada na aplicação. Porém, prestando bem atenção o formatador da variável no printf() não é somente um %f mas um %.2f, a inclusão de .2 limita a exibição do valor para duas casas decimais. Se fosse %.3f, três casas decimais e assim por diante. Então no caso, pode se afirmar que a saída final do programa será &quot;Sua media final eh: 8.50&quot; somado de uma quebra de linha.</p>
-<h3>Funções de Entrada: scanf()</h3>
-<p>A função <code>scanf()</code> é utilizada para receber dados do usuário. Ela lê a entrada padrão (geralmente o teclado) e armazena o valor nas variáveis especificadas.</p>
-<h4>Exemplo de uso do scanf():</h4>
-<pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+            <p>Perceba que a média, dada pela soma das duas notas e divisão por dois, é printada na aplicação. Porém, prestando bem atenção o formatador da variável no printf() não é somente um %f mas um %.2f, a inclusão de .2 limita a exibição do valor para duas casas decimais. Se fosse %.3f, três casas decimais e assim por diante. Então no caso, pode se afirmar que a saída final do programa será &quot;Sua media final eh: 8.50&quot; somado de uma quebra de linha.</p>
+            <h3>Funções de Entrada: scanf()</h3>
+            <p>A função <code>scanf()</code> é utilizada para receber dados do usuário. Ela lê a entrada padrão (geralmente o teclado) e armazena o valor nas variáveis especificadas.</p>
+            <h4>Exemplo de uso do scanf():</h4>
+            <pre><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idade</span><span class="p">;</span>
@@ -72,47 +127,170 @@ hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre>
-<p>Note que usamos o operador &amp; antes da variável idade. Isso é necessário porque scanf() precisa do endereço da variável para armazenar o valor lido.</p>
-<p>Não se preocupe quanto a utilização do &amp;, será abordado mais para frente quando estudarmos ponteiros!</p>
-<p>No código acima é declarado uma variável idade que será atribuido a ela o valor que o usuário digitar. Se o usuário digitar 20, o programara &quot;printará&quot; no fim &quot;Você tem 20 anos.&quot; junto de uma quebra de linha.</p>
-<h3>Prática com pequenos programas</h3>
-<p>Muito bem, parabéns por chegar até aqui. Agora chegou a hora de por a mão na massa.</p>
-<p>Aqui estão três sugestões de programas simples que você pode implementar para praticar:</p>
-<ol>
-<li><strong>Calculadora Simples</strong>: Um programa que recebe dois números flutuantes e realiza a soma, subtração, multiplicação e divisão.</li>
-</ol>
-<p>Exemplo de execução:</p>
-<pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">primeiro</span><span class="w"> </span><span class="n">numero</span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+            <p>Note que usamos o operador &amp; antes da variável idade. Isso é necessário porque scanf() precisa do endereço da variável para armazenar o valor lido.</p>
+            <p>Não se preocupe quanto a utilização do &amp;, será abordado mais para frente quando estudarmos ponteiros!</p>
+            <p>No código acima é declarado uma variável idade que será atribuido a ela o valor que o usuário digitar. Se o usuário digitar 20, o programara &quot;printará&quot; no fim &quot;Você tem 20 anos.&quot; junto de uma quebra de linha.</p>
+            <h3>Prática com pequenos programas</h3>
+            <p>Muito bem, parabéns por chegar até aqui. Agora chegou a hora de por a mão na massa.</p>
+            <p>Aqui estão três sugestões de programas simples que você pode implementar para praticar:</p>
+            <ol>
+                <li><strong>Calculadora Simples</strong>: Um programa que recebe dois números flutuantes e realiza a soma, subtração, multiplicação e divisão.</li>
+            </ol>
+            <p>Exemplo de execução:</p>
+            <pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">primeiro</span><span class="w"> </span><span class="n">numero</span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="n">Digite</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">segundo</span><span class="w"> </span><span class="n">numero</span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="nl">Soma</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
 <span class="nl">Subtracao</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
 <span class="nl">Multiplicacao</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
 <span class="nl">Divisao</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
 </code></pre>
-<p>O programa deve se comportar como visto acima, atente-se as quebras de linhas e ao tipo dos dados que estão sendo lidos, nesse caso floats.</p>
-<ol start="2">
-<li><strong>Programa de Média</strong>: Um programa que solicita ao usuário três notas (valores não inteiros) e calcula a média.</li>
-</ol>
-<p>Exemplo de execução:</p>
-<pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">primeira</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mf">8.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+            <p>O programa deve se comportar como visto acima, atente-se as quebras de linhas e ao tipo dos dados que estão sendo lidos, nesse caso floats.</p>
+            <ol start="2">
+                <li><strong>Programa de Média</strong>: Um programa que solicita ao usuário três notas (valores não inteiros) e calcula a média.</li>
+            </ol>
+            <p>Exemplo de execução:</p>
+            <pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">primeira</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mf">8.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">segunda</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="n">Digite</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">terceira</span><span class="w"> </span><span class="n">nota</span><span class="o">:</span><span class="w"> </span><span class="mf">9.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="n">A</span><span class="w"> </span><span class="n">media</span><span class="w"> </span><span class="n">eh</span><span class="w"> </span><span class="mf">9.00</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
 </code></pre>
-<ol start="3">
-<li><strong>Cálculo de IMC</strong>: Um programa que recebe a altura e o peso do usuário e calcula o Índice de Massa Corporal (IMC).</li>
-</ol>
-<p>Onde <code>IMC = peso (em kg) / (altura * altura)</code></p>
-<p>Exemplo de execução:</p>
-<pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">seu</span><span class="w"> </span><span class="n">peso</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">kg</span><span class="o">:</span><span class="w"> </span><span class="mf">85.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
+            <ol start="3">
+                <li><strong>Cálculo de IMC</strong>: Um programa que recebe a altura e o peso do usuário e calcula o Índice de Massa Corporal (IMC).</li>
+            </ol>
+            <p>Onde <code>IMC = peso (em kg) / (altura * altura)</code></p>
+            <p>Exemplo de execução:</p>
+            <pre><code class="language-c"><span class="n">Digite</span><span class="w"> </span><span class="n">seu</span><span class="w"> </span><span class="n">peso</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">kg</span><span class="o">:</span><span class="w"> </span><span class="mf">85.5</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="n">Digite</span><span class="w"> </span><span class="n">sua</span><span class="w"> </span><span class="n">altura</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">metros</span><span class="o">:</span><span class="w"> </span><span class="mf">1.91</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">entrada</span>
 <span class="n">Seu</span><span class="w"> </span><span class="n">IMC</span><span class="w"> </span><span class="n">eh</span><span class="o">:</span><span class="w"> </span><span class="mf">23.43</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">saída</span>
 </code></pre>
-<p>Sinta-se à vontade para mandar os exercícios ou dúvidas no meu e-mail (<a href="mailto:ericklaus16@gmail.com">ericklaus16@gmail.com</a>).</p>
-<h3>Conclusão</h3>
-<p>Parabéns! Agora você conhece as funções básicas de entrada e saída na linguagem C e já pode criar programas interativos simples. No próximo tutorial, vamos explorar os conceitos de estruturas condicionais.</p>
-</article>
-<footer class="tags"><span>tutorial</span><span>programacao</span><span>C</span></footer>
-</main>
+            <p>Sinta-se à vontade para mandar os exercícios ou dúvidas no meu e-mail (<a href="mailto:ericklaus16@gmail.com">ericklaus16@gmail.com</a>).</p>
+            <h3>Conclusão</h3>
+            <p>Parabéns! Agora você conhece as funções básicas de entrada e saída na linguagem C e já pode criar programas interativos simples. No próximo tutorial, vamos explorar os conceitos de estruturas condicionais.</p>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2>Contato</h2>
+
+                    <p>Segunda a sexta, das 08:00 às 18:00</p>
+
+                    <a href="mailto:contato.bitej@gmail.com">
+                        <img src="/assets/icons/mail.svg" alt="" width="16" height="20">
+                        contato.bitej@gmail.com
+                    </a>
+
+                    <a href="tel:+5545998247429">
+                        <img src="/assets/icons/phone.svg" alt="" width="16" height="20">
+                        +55 (45) 9 98247429
+                    </a>
+
+                    <a href="https://www.google.com/maps/place/BIT+%E2%80%93+Empresa+J%C3%BAnior+de+Ci%C3%AAncia+da+Computa%C3%A7%C3%A3o/@-24.9881747,-53.4495957,166m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94f3d50001ca08b3:0xaf7a4dd297e8c220!8m2!3d-24.9881759!4d-53.448952!16s%2Fg%2F11nvt8__kl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img src="/assets/icons/map-pin.svg" alt="" width="16" height="20">
+                        UNIOESTE, Bloco F, Sala 7, Cascavel – PR, Brasil
+                    </a>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Institucional</h2>
+
+                    <a href="/sobre">Sobre</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/politica-de-privacidade">Política de Privacidade</a>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Redes sociais</h2>
+
+                    <a href="https://wa.me/554598247429" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://br.linkedin.com/company/bitej" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.instagram.com/bit.empresajunior" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.facebook.com/bitempresajunior" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2016-<span id="ano-atual">2026</span> BIT.
+                    Todos os direitos reservados.
+                </p>
+
+                <a href="#inicio">Voltar ao topo ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/velocity.min.js"></script>
+    <script>
+        // Ano no rodapé
+        document.getElementById('ano-atual').textContent =
+            new Date().getFullYear();
+
+        // Menu mobile
+        (function () {
+            var botao = document.getElementById('menu-toggle');
+            var menu = document.getElementById('menu');
+            var McButton = $("[data=hamburger-menu]");
+            var McBar1 = McButton.find("b:nth-child(1)");
+            var McBar3 = McButton.find("b:nth-child(3)");
+
+            function animarIcone(aberto) {
+                McButton.velocity("stop", true);
+                McBar1.velocity("stop", true);
+                McBar3.velocity("stop", true);
+
+                if (aberto) {
+                    McBar1.velocity({ top: "50%" }, { duration: 200, easing: "swing" });
+                    McBar3.velocity({ top: "50%" }, { duration: 200, easing: "swing" })
+                          .velocity({ rotateZ: "90deg" }, { duration: 800, easing: [500, 20] });
+                    McButton.velocity({ rotateZ: "135deg" }, { duration: 800, delay: 200, easing: [500, 20] });
+                } else {
+                    McBar3.velocity({ rotateZ: "0deg" }, { duration: 800, easing: [500, 20] })
+                          .velocity({ top: "100%" }, { duration: 200, easing: "swing" });
+                    McBar1.velocity({ top: "0%" }, { duration: 200, delay: 800, easing: "swing" });
+                    McButton.velocity({ rotateZ: "0deg" }, { duration: 800, easing: [500, 20] });
+                }
+            }
+
+            function definirMenu(aberto) {
+                var estavaAberto = menu.classList.contains('aberto');
+                menu.classList.toggle('aberto', aberto);
+                botao.classList.toggle('close', aberto);
+                botao.setAttribute('aria-expanded', aberto);
+                botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+
+                if (aberto !== estavaAberto) {
+                    McButton.toggleClass("active", aberto);
+                    animarIcone(aberto);
+                }
+            }
+
+            botao.addEventListener('click', function () {
+                definirMenu(botao.getAttribute('aria-expanded') !== 'true');
+            });
+
+            menu.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { definirMenu(false); });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.site-header')) definirMenu(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    definirMenu(false);
+                    botao.focus();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

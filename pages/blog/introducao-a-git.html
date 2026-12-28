@@ -1,93 +1,148 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Introdução ao Git</title>
-<meta name="description" content="Uma introdução ao funcionamento e à utilização da ferramenta Git">
-<style>
-:root{--bg:#fff;--tx:#1f2328;--mu:#59636e;--ln:#d8dee4;--sf:#f3f4f6;--lk:#0969da;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--tx:#e6edf3;--mu:#9198a1;--ln:#30363d;--sf:#1c2128;--lk:#58a6ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1.0625rem/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Ubuntu,sans-serif}
-main{max-width:48rem;margin:auto;padding:2.5rem 1.25rem 4rem;overflow-wrap:break-word}
-h1,h2,h3,h4,h5{line-height:1.25;margin:2em 0 .6em}h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.3rem}h4,h5{font-size:1.08rem}
-header h1{font-size:2.4rem;margin:.2em 0 .4em}.meta,.lead{color:var(--mu)}.meta{font-size:.9rem}.lead{font-size:1.15rem}
-a{color:var(--lk)}img{display:block;max-width:100%;height:auto;margin:1.5rem auto;border-radius:6px}
-code{font-family:ui-monospace,Consolas,'Ubuntu Mono',monospace;font-size:.9em;background:var(--sf);padding:.15em .35em;border-radius:4px}
-pre{background:#0d1117;color:#e6edf3;padding:1rem;border-radius:8px;border:1px solid var(--ln);overflow-x:auto;line-height:1.5}pre code{background:none;padding:0}
-blockquote{margin:1.5em 0;padding:0 1em;border-left:4px solid var(--ln);color:var(--mu)}
-.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--ln);padding:.5em .8em}th{background:var(--sf)}
-hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:3rem}.tags span{background:var(--sf);padding:.1em .7em;border-radius:99px;font-size:.85rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Introdução ao Git | BIT</title>
+    <meta name="description" content="Uma introdução ao funcionamento e à utilização da ferramenta Git">
+    <meta name="author" content="João Vitor Biederman">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="canonical" href="https://www.bitej.com.br/blog/introducao-a-git">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.bitej.com.br/blog/introducao-a-git">
+    <meta property="og:title" content="Introdução ao Git | BIT">
+    <meta property="og:description" content="Uma introdução ao funcionamento e à utilização da ferramenta Git">
+    <meta property="og:image" content="/assets/images/logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Introdução ao Git | BIT">
+    <meta name="twitter:description" content="Uma introdução ao funcionamento e à utilização da ferramenta Git">
+    <meta name="twitter:image" content="/assets/images/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/blog-artigo.css">
 </head>
-<body>
-<main>
-<header>
-<p class="meta">01/10/2024 | João Vitor Biederman | Tutoriais</p>
-<h1>Introdução ao Git</h1>
-<p class="lead">Uma introdução ao funcionamento e à utilização da ferramenta Git</p>
-<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjM0RjI5IiBkPSJNMTI0LjczNyA1OC4zNzhMNjkuNjIxIDMuMjY0Yy0zLjE3Mi0zLjE3NC04LjMyLTMuMTc0LTExLjQ5NyAwTDQ2LjY4IDE0LjcxbDE0LjUxOCAxNC41MThjMy4zNzUtMS4xMzkgNy4yNDMtLjM3NSA5LjkzMiAyLjMxNCAyLjcwMyAyLjcwNiAzLjQ2MSA2LjYwNyAyLjI5NCA5Ljk5M2wxMy45OTIgMTMuOTkzYzMuMzg1LTEuMTY3IDcuMjkyLS40MTMgOS45OTQgMi4yOTUgMy43OCAzLjc3NyAzLjc4IDkuOSAwIDEzLjY3OWE5LjY3MyA5LjY3MyAwIDAxLTEzLjY4MyAwIDkuNjc3IDkuNjc3IDAgMDEtMi4xMDUtMTAuNTIxTDY4LjU3NCA0Ny45MzNsLS4wMDIgMzQuMzQxYTkuNzA4IDkuNzA4IDAgMDEyLjU1OSAxLjgyOGMzLjc3OCAzLjc3NyAzLjc3OCA5Ljg5OCAwIDEzLjY4My0zLjc3OSAzLjc3Ny05LjkwNCAzLjc3Ny0xMy42NzkgMC0zLjc3OC0zLjc4NC0zLjc3OC05LjkwNSAwLTEzLjY4M2E5LjY1IDkuNjUgMCAwMTMuMTY3LTIuMTFWNDcuMzMzYTkuNTgxIDkuNTgxIDAgMDEtMy4xNjctMi4xMTFjLTIuODYyLTIuODYtMy41NTEtNy4wNi0yLjA4My0xMC41NzZMNDEuMDU2IDIwLjMzMyAzLjI2NCA1OC4xMjNhOC4xMzMgOC4xMzMgMCAwMDAgMTEuNWw1NS4xMTcgNTUuMTE0YzMuMTc0IDMuMTc0IDguMzIgMy4xNzQgMTEuNDk5IDBsNTQuODU4LTU0Ljg1OGE4LjEzNSA4LjEzNSAwIDAwLS4wMDEtMTEuNTAxeiIvPjwvc3ZnPg==" alt="Logo do Git" width="280" height="280">
-</header>
-<article>
-<h2><a name="What_is_git"></a>O que é Git?</h2>
-<p><img referrerpolicy="no-referrer" src="https://raw.githubusercontent.com/hendrixroa/in-case-of-fire-1/master/in_case_of_fire.png" alt="In case of fire: 1. git commit; 2. git push; 3. leave building" /></p>
-<p>O Git é uma ferramenta para o versionamento de código criado por Linus Torvalds, o criador do Linux, focado em criar um ambiente que facilitasse a construção de software e a organização de várias versões para um projeto. Criado para ser uma ferramenta segura e de grande utilidade, ele é um grande facilitador na construção e manutenção de projetos de todas as ordens de magnitude.</p>
-<p>Por ser um VCS (Version Control System ou Sistema de Controle de Versões) destruído ele permite com que o projeto esteja rodando em diversas instâncias ao mesmo tempo, não tendo uma única versão salva um servidor, mas sim contendo diversos clones do projeto distribuídos pelo computador dos colaboradores.</p>
-<p>Dentro de um projeto no Git cada versão do projeto terá um identificador próprio, a cada versão criado um novo identificador é criado, permitindo com que as versões anteriores ainda estejam disponíveis. Isto é possível porque cada colaborador trabalha com uma espécie de clone do projeto original, e ao salvar uma mudança no projeto estamos apenas alterando este clone, não afetando nenhuma outra versão disponível até então. Cada versão do código é devidamente documentada, indicando quais arquivos foram modificados, onde foram feitas as mudanças e quem as realizou.</p>
-<h2>Como trabalhamos com o git?</h2>
-<p>Como anteriormente citado, no Git estamos sempre trabalhando com uma cópia do projeto, e nela podemos realizar adições de código, remoções e outras alterações que irão afetar o projeto apenas localmente, ou seja, para que estas alterações sejam aplicadas no projeto devemos realizar requisições para que a versão antiga seja substituída pela atual. No Git isso acontece através das comunicações que realizamos entre os fluxos de trabalho existentes.</p>
-<h3>Fluxos de trabalho</h3>
-<p>O Git mantém quatro elementos no fluxo de trabalho, sendo este o diretório de trabalho, a área de preparação (staging area), o repositório local e o repositório remoto.</p>
-<p>O diretório de trabalho nada mais é do que o diretório do seu computador no qual os arquivos do projeto estão, enquanto estão ali eles não são nada além de arquivos salvos no seu computador, porém podemos realizar uma operação para enviá-los para a área de preparação, nesta área adicionamos todos os arquivos que foram alterados por qualquer atividade durante o período em que trabalhávamos.</p>
-<p>Da área de preparação podemos movimentar estes arquivos para o repositório local, aí os arquivos ainda não estarão disponíveis para outros usuários acessarem, pois seu identificador ainda não foi enviado para o repositório remoto, repositório em que todos os colaboradores têm acesso.</p>
-<h3>Como movimentar arquivos entre os fluxos?</h3>
-<p>No Git temos algumas séries de comandos que indicam qual ação o git deve realizar e indica em qual fluxo o arquivo deve ser enviado, alguns dos comandos mais comuns são:</p>
-<ol>
-<li>
-<p><code>git add</code> Move os arquivos alterados do diretório de trabalho para a área de preparação, é possível movimentar arquivos únicos especificando quais arquivos devem ser movidos ou podemos mover todos os arquivos de uma vez;</p>
-</li>
-<li>
-<p><code>git commit</code> Movimentamos todos os arquivos da área de preparação diretamente para o repositório local;</p>
-</li>
-<li>
-<p><code>git push</code> Aqui todos os <em>commits</em> realizados são enviamos para o repositório remoto;</p>
-</li>
-<li>
-<p><code>git fetch</code> Esta é uma operação para atualizar o repositório local, trazendo as modificações existentes no repositório remoto para ele;</p>
-</li>
-<li>
-<p><code>git merge</code> Uma operação utilizada para trazer modificações vindas do repositório local diretamente para o diretório de trabalho, esta operação permite que &quot;misturemos&quot; diferentes ramos do projeto (já já explicaremos isto);</p>
-</li>
-<li>
-<p><code>git pull</code> Desta vez puxamos diretamente de um repositório, global ou local, para a área de trabalho, aqui não temos a intenção de misturar os ramos, somente de atualizar a área.</p>
-</li>
-</ol>
-<h2>Ramos</h2>
-<p>Outro recurso disponível no Git é a criação de ramificações no projeto, também chamados de <em>branchs</em> (galhos). Ramificações permitem com que várias versões do projeto sejam salvas no repositório ao mesmo tempo, tanto local quanto remotamente, permitindo com que isolemos diferentes partes do desenvolvimento, permitindo com que testemos coisas sem que o ramo principal do código seja afetado. Para juntarmos diferentes ramos utilizando o comando <code>merge</code>, assim podemos trazer as alterações realizadas no ramo secundário para o ramo principal. Em um projeto é obrigatório a existência de um ramo principal, este geralmente é denominado <em>main</em> ou <em>master</em>, estes sendo os nomes &quot;padrões&quot;.</p>
-<p>Um ramo criado a partir de outro está ligado ao mesmo, podendo ser integrado a ele ou ele integrado a si, porém as informações entre estes ramos podem ser conflitantes em alguns arquivos, requerêndo com que ajustes ou <em>rollbacks</em> (a volta de versões) seja realizada em um dos lados. Estás divergências podem também ser resolvidos em um editor, escolhendo a fonte a ser salva para cada trecho que está em conflito.</p>
-<p>Além disso, ramos não relacionados, ou seja, que não possuam parentes em comum ou cujo estes sejam distantes não podem ser misturados, sendo necessário forçar está operação. Esta medida, porém, deve ser realizada com bastante cuidado, uma vez que está sujeita a possíveis perca de dados.</p>
-<p>Para criação de um novo ramo podemos utilizar o comando <code>git branch -b &lt;name&gt;</code>, que irá criar um ramo com o nome selecionado, já para trocarmos de ramificações utilizando <code>git checkout &lt;branch&gt;</code>, onde <em>branch</em> é o ramo que iremos acessar.</p>
-<h1>Aprendendo com git</h1>
-<p>Vamos para um passo a passo para criação de um projeto, o mesmo pode ser feito de duas maneiras, via interface de alguma plataforma, por exemplo o GitHub, ou via linha de comando. Em ambos os casos alguma plataforma deve ser escolhida, ela será onde guardamos nosso repositório remoto, além de ser quem irá salvar todas as versões do nosso projeto. Além disso será interessante ter o Git instalado em sua máquina local, apesar de muitas plataformas disponibilizarem editores incluídos muitas vezes é mais cômodo trabalhar em um editor no qual estamos mais acostumados.</p>
-<h2>Criando repositório remoto</h2>
-<p>Após logado em sua plataforma de preferência procuramos a ferramenta de criação de repositório, daí para frente os passos são bastante simples:</p>
-<ol>
-<li>Você escolhe um nome para seu repositório</li>
-<li>Define se irá ou não utilizar um <em>template</em> que irá trazer alguns arquivos e/ou estruturas de arquivos para o projeto</li>
-<li>Escolhe a privacidade dele</li>
-<li>Agora é só codar</li>
-</ol>
-<h2>Criando repositório local</h2>
-<p>Para criação do repositório caminhamos no terminal até a pasta onde iremos trabalhar e utilizamos do comando <code>git init</code> para criarmos um repositório, ele ainda não estará alinhado com nenhum repositório remoto, para isso será necessário ligá-lo a um já existente, este podendo ter sido criado via plataforma ou derivado de um projeto anterior em outra máquina ou diretório. Temos também a opção de criar o repositório utilizando o comando CURL, porém não trabalharemos com está suposição. Alguns editores de código realizam a criação do repositório caso ele não exista, um exemplo é o Visual Studio Code que ao utilizarmos a extensão do Git nos permite realizar a criação através da sua interface caso você esteja logado na conta de alguma plataforma.</p>
-<p>Outra forma de criarmos um repositório local é realizando a clonagem de um repositório remoto, onde desta vez utilizamos o comando <code>git clone</code>. Assim além de criar o repositório local já o ligamos a um repositório remoto, nos permitindo trazer todos os arquivos e ramos já existentes no repositório. Alguns repositórios podem possuir uma definição de privacidade como privado, neste caso é necessário estar logado em uma plataforma com uma conta que possua acesso ao repositório remoto.</p>
-<h2>Ligando o repositório local ou remoto</h2>
-<p>Para ligarmos os repositórios podemos utilizar o comando <code>git remote add origin</code>. Neste caso devemos nos atentar ao mesmo problema citado na clonagem, pois devemos possuir acesso ao repositório em questão.</p>
-<h2>Login no Git via terminal</h2>
-<p>Para entrarmos em uma conta alguns métodos são possíveis, o mais simples dele sendo via configuração global do Git em seu computador. Para esta, iremos precisar somente do nome de usuário e o e-mail da conta. Através dos comandos <code>git config --global user.name &lt;seu_usuario&gt;</code> e <code>git config --global user.email &lt;seu_email&gt;</code> já estaremos logados na conta. Algumas operações, porém, podem requerer sua senha antes de ser executada, para evitar isso podemos utilizar chaves SSH, que uma vez configuradas eliminam a necessidade da utilização de senhas uma vez que estas fazem a autenticação do usuário. Outra maneira de eliminar a necessidade da inserção da senha seria utilizando tokens de acesso, estes podem ser gerados nas plataformas e permitem a você a conexão sem a necessidade da informação de senhas.</p>
-<h1>Vamos começar um repositório?</h1>
-<p>Agora já sabemos todo o necessário para a criação de um projeto novo, para isto eu recomendo que você crie seu repositório remoto em sua plataforma de preferência e realize a configuração de usuário da maneira que achar mais cômoda. Em seguida seguiremos com os comandos:</p>
-<pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>seu/diretorio
+
+<body class="pagina-artigo">
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo" aria-label="BIT - Página inicial">
+                <svg class="logo-icon"
+                     viewBox="0 0 181 222"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <path fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M92.5 119L0.5 64.5V168L92.5 221.5V203V119ZM75.5 142.5L40.5 122.5V161.5L75.5 181.5V142.5Z"
+                          fill="#0A70B8"/>
+                    <path d="M136.5 27.5L45.5 87.5L0.5 60.5L95.5 0.5L136.5 27.5Z"
+                          fill="#0A70B8"/>
+                    <path d="M181 58L139 29L48.5 88.5L95.5 117L121.5 98.5V205.5L151.5 184.5V77.5L181 58Z"
+                          fill="#57585A"/>
+                </svg>
+
+                <span class="logo-text">BIT</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                <span class="menu-icon" data="hamburger-menu" aria-hidden="true">
+                    <b></b>
+                    <b></b>
+                    <b></b>
+                </span>
+            </button>
+
+            <nav class="nav" id="menu" aria-label="Menu principal">
+                <a href="/sobre" class="nav-link">Sobre</a>
+                <a href="/servicos" class="nav-link">Serviços</a>
+                <a href="/projetos" class="nav-link">Projetos</a>
+                <a href="/equipe" class="nav-link">Equipe</a>
+                <a href="/blog" class="nav-link">Blog</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <a href="/processo-seletivo" class="nav-link">Processo seletivo</a>
+                <a href="/contato" class="btn btn-primary btn-sm">Fale conosco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="artigo" id="inicio">
+        <!-- CONTEÚDO -->
+        <header>
+            <p class="meta">01/10/2024 | João Vitor Biederman | Tutoriais</p>
+            <h1>Introdução ao Git</h1>
+            <p class="lead">Uma introdução ao funcionamento e à utilização da ferramenta Git</p>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjM0RjI5IiBkPSJNMTI0LjczNyA1OC4zNzhMNjkuNjIxIDMuMjY0Yy0zLjE3Mi0zLjE3NC04LjMyLTMuMTc0LTExLjQ5NyAwTDQ2LjY4IDE0LjcxbDE0LjUxOCAxNC41MThjMy4zNzUtMS4xMzkgNy4yNDMtLjM3NSA5LjkzMiAyLjMxNCAyLjcwMyAyLjcwNiAzLjQ2MSA2LjYwNyAyLjI5NCA5Ljk5M2wxMy45OTIgMTMuOTkzYzMuMzg1LTEuMTY3IDcuMjkyLS40MTMgOS45OTQgMi4yOTUgMy43OCAzLjc3NyAzLjc4IDkuOSAwIDEzLjY3OWE5LjY3MyA5LjY3MyAwIDAxLTEzLjY4MyAwIDkuNjc3IDkuNjc3IDAgMDEtMi4xMDUtMTAuNTIxTDY4LjU3NCA0Ny45MzNsLS4wMDIgMzQuMzQxYTkuNzA4IDkuNzA4IDAgMDEyLjU1OSAxLjgyOGMzLjc3OCAzLjc3NyAzLjc3OCA5Ljg5OCAwIDEzLjY4My0zLjc3OSAzLjc3Ny05LjkwNCAzLjc3Ny0xMy42NzkgMC0zLjc3OC0zLjc4NC0zLjc3OC05LjkwNSAwLTEzLjY4M2E5LjY1IDkuNjUgMCAwMTMuMTY3LTIuMTFWNDcuMzMzYTkuNTgxIDkuNTgxIDAgMDEtMy4xNjctMi4xMTFjLTIuODYyLTIuODYtMy41NTEtNy4wNi0yLjA4My0xMC41NzZMNDEuMDU2IDIwLjMzMyAzLjI2NCA1OC4xMjNhOC4xMzMgOC4xMzMgMCAwMDAgMTEuNWw1NS4xMTcgNTUuMTE0YzMuMTc0IDMuMTc0IDguMzIgMy4xNzQgMTEuNDk5IDBsNTQuODU4LTU0Ljg1OGE4LjEzNSA4LjEzNSAwIDAwLS4wMDEtMTEuNTAxeiIvPjwvc3ZnPg==" alt="Logo do Git" width="280" height="280">
+        </header>
+        <article>
+            <h2><a name="What_is_git"></a>O que é Git?</h2>
+            <p><img referrerpolicy="no-referrer" src="https://raw.githubusercontent.com/hendrixroa/in-case-of-fire-1/master/in_case_of_fire.png" alt="In case of fire: 1. git commit; 2. git push; 3. leave building" /></p>
+            <p>O Git é uma ferramenta para o versionamento de código criado por Linus Torvalds, o criador do Linux, focado em criar um ambiente que facilitasse a construção de software e a organização de várias versões para um projeto. Criado para ser uma ferramenta segura e de grande utilidade, ele é um grande facilitador na construção e manutenção de projetos de todas as ordens de magnitude.</p>
+            <p>Por ser um VCS (Version Control System ou Sistema de Controle de Versões) destruído ele permite com que o projeto esteja rodando em diversas instâncias ao mesmo tempo, não tendo uma única versão salva um servidor, mas sim contendo diversos clones do projeto distribuídos pelo computador dos colaboradores.</p>
+            <p>Dentro de um projeto no Git cada versão do projeto terá um identificador próprio, a cada versão criado um novo identificador é criado, permitindo com que as versões anteriores ainda estejam disponíveis. Isto é possível porque cada colaborador trabalha com uma espécie de clone do projeto original, e ao salvar uma mudança no projeto estamos apenas alterando este clone, não afetando nenhuma outra versão disponível até então. Cada versão do código é devidamente documentada, indicando quais arquivos foram modificados, onde foram feitas as mudanças e quem as realizou.</p>
+            <h2>Como trabalhamos com o git?</h2>
+            <p>Como anteriormente citado, no Git estamos sempre trabalhando com uma cópia do projeto, e nela podemos realizar adições de código, remoções e outras alterações que irão afetar o projeto apenas localmente, ou seja, para que estas alterações sejam aplicadas no projeto devemos realizar requisições para que a versão antiga seja substituída pela atual. No Git isso acontece através das comunicações que realizamos entre os fluxos de trabalho existentes.</p>
+            <h3>Fluxos de trabalho</h3>
+            <p>O Git mantém quatro elementos no fluxo de trabalho, sendo este o diretório de trabalho, a área de preparação (staging area), o repositório local e o repositório remoto.</p>
+            <p>O diretório de trabalho nada mais é do que o diretório do seu computador no qual os arquivos do projeto estão, enquanto estão ali eles não são nada além de arquivos salvos no seu computador, porém podemos realizar uma operação para enviá-los para a área de preparação, nesta área adicionamos todos os arquivos que foram alterados por qualquer atividade durante o período em que trabalhávamos.</p>
+            <p>Da área de preparação podemos movimentar estes arquivos para o repositório local, aí os arquivos ainda não estarão disponíveis para outros usuários acessarem, pois seu identificador ainda não foi enviado para o repositório remoto, repositório em que todos os colaboradores têm acesso.</p>
+            <h3>Como movimentar arquivos entre os fluxos?</h3>
+            <p>No Git temos algumas séries de comandos que indicam qual ação o git deve realizar e indica em qual fluxo o arquivo deve ser enviado, alguns dos comandos mais comuns são:</p>
+            <ol>
+                <li>
+                    <p><code>git add</code> Move os arquivos alterados do diretório de trabalho para a área de preparação, é possível movimentar arquivos únicos especificando quais arquivos devem ser movidos ou podemos mover todos os arquivos de uma vez;</p>
+                </li>
+                <li>
+                    <p><code>git commit</code> Movimentamos todos os arquivos da área de preparação diretamente para o repositório local;</p>
+                </li>
+                <li>
+                    <p><code>git push</code> Aqui todos os <em>commits</em> realizados são enviamos para o repositório remoto;</p>
+                </li>
+                <li>
+                    <p><code>git fetch</code> Esta é uma operação para atualizar o repositório local, trazendo as modificações existentes no repositório remoto para ele;</p>
+                </li>
+                <li>
+                    <p><code>git merge</code> Uma operação utilizada para trazer modificações vindas do repositório local diretamente para o diretório de trabalho, esta operação permite que &quot;misturemos&quot; diferentes ramos do projeto (já já explicaremos isto);</p>
+                </li>
+                <li>
+                    <p><code>git pull</code> Desta vez puxamos diretamente de um repositório, global ou local, para a área de trabalho, aqui não temos a intenção de misturar os ramos, somente de atualizar a área.</p>
+                </li>
+            </ol>
+            <h2>Ramos</h2>
+            <p>Outro recurso disponível no Git é a criação de ramificações no projeto, também chamados de <em>branchs</em> (galhos). Ramificações permitem com que várias versões do projeto sejam salvas no repositório ao mesmo tempo, tanto local quanto remotamente, permitindo com que isolemos diferentes partes do desenvolvimento, permitindo com que testemos coisas sem que o ramo principal do código seja afetado. Para juntarmos diferentes ramos utilizando o comando <code>merge</code>, assim podemos trazer as alterações realizadas no ramo secundário para o ramo principal. Em um projeto é obrigatório a existência de um ramo principal, este geralmente é denominado <em>main</em> ou <em>master</em>, estes sendo os nomes &quot;padrões&quot;.</p>
+            <p>Um ramo criado a partir de outro está ligado ao mesmo, podendo ser integrado a ele ou ele integrado a si, porém as informações entre estes ramos podem ser conflitantes em alguns arquivos, requerêndo com que ajustes ou <em>rollbacks</em> (a volta de versões) seja realizada em um dos lados. Estás divergências podem também ser resolvidos em um editor, escolhendo a fonte a ser salva para cada trecho que está em conflito.</p>
+            <p>Além disso, ramos não relacionados, ou seja, que não possuam parentes em comum ou cujo estes sejam distantes não podem ser misturados, sendo necessário forçar está operação. Esta medida, porém, deve ser realizada com bastante cuidado, uma vez que está sujeita a possíveis perca de dados.</p>
+            <p>Para criação de um novo ramo podemos utilizar o comando <code>git branch -b &lt;name&gt;</code>, que irá criar um ramo com o nome selecionado, já para trocarmos de ramificações utilizando <code>git checkout &lt;branch&gt;</code>, onde <em>branch</em> é o ramo que iremos acessar.</p>
+            <h1>Aprendendo com git</h1>
+            <p>Vamos para um passo a passo para criação de um projeto, o mesmo pode ser feito de duas maneiras, via interface de alguma plataforma, por exemplo o GitHub, ou via linha de comando. Em ambos os casos alguma plataforma deve ser escolhida, ela será onde guardamos nosso repositório remoto, além de ser quem irá salvar todas as versões do nosso projeto. Além disso será interessante ter o Git instalado em sua máquina local, apesar de muitas plataformas disponibilizarem editores incluídos muitas vezes é mais cômodo trabalhar em um editor no qual estamos mais acostumados.</p>
+            <h2>Criando repositório remoto</h2>
+            <p>Após logado em sua plataforma de preferência procuramos a ferramenta de criação de repositório, daí para frente os passos são bastante simples:</p>
+            <ol>
+                <li>Você escolhe um nome para seu repositório</li>
+                <li>Define se irá ou não utilizar um <em>template</em> que irá trazer alguns arquivos e/ou estruturas de arquivos para o projeto</li>
+                <li>Escolhe a privacidade dele</li>
+                <li>Agora é só codar</li>
+            </ol>
+            <h2>Criando repositório local</h2>
+            <p>Para criação do repositório caminhamos no terminal até a pasta onde iremos trabalhar e utilizamos do comando <code>git init</code> para criarmos um repositório, ele ainda não estará alinhado com nenhum repositório remoto, para isso será necessário ligá-lo a um já existente, este podendo ter sido criado via plataforma ou derivado de um projeto anterior em outra máquina ou diretório. Temos também a opção de criar o repositório utilizando o comando CURL, porém não trabalharemos com está suposição. Alguns editores de código realizam a criação do repositório caso ele não exista, um exemplo é o Visual Studio Code que ao utilizarmos a extensão do Git nos permite realizar a criação através da sua interface caso você esteja logado na conta de alguma plataforma.</p>
+            <p>Outra forma de criarmos um repositório local é realizando a clonagem de um repositório remoto, onde desta vez utilizamos o comando <code>git clone</code>. Assim além de criar o repositório local já o ligamos a um repositório remoto, nos permitindo trazer todos os arquivos e ramos já existentes no repositório. Alguns repositórios podem possuir uma definição de privacidade como privado, neste caso é necessário estar logado em uma plataforma com uma conta que possua acesso ao repositório remoto.</p>
+            <h2>Ligando o repositório local ou remoto</h2>
+            <p>Para ligarmos os repositórios podemos utilizar o comando <code>git remote add origin</code>. Neste caso devemos nos atentar ao mesmo problema citado na clonagem, pois devemos possuir acesso ao repositório em questão.</p>
+            <h2>Login no Git via terminal</h2>
+            <p>Para entrarmos em uma conta alguns métodos são possíveis, o mais simples dele sendo via configuração global do Git em seu computador. Para esta, iremos precisar somente do nome de usuário e o e-mail da conta. Através dos comandos <code>git config --global user.name &lt;seu_usuario&gt;</code> e <code>git config --global user.email &lt;seu_email&gt;</code> já estaremos logados na conta. Algumas operações, porém, podem requerer sua senha antes de ser executada, para evitar isso podemos utilizar chaves SSH, que uma vez configuradas eliminam a necessidade da utilização de senhas uma vez que estas fazem a autenticação do usuário. Outra maneira de eliminar a necessidade da inserção da senha seria utilizando tokens de acesso, estes podem ser gerados nas plataformas e permitem a você a conexão sem a necessidade da informação de senhas.</p>
+            <h1>Vamos começar um repositório?</h1>
+            <p>Agora já sabemos todo o necessário para a criação de um projeto novo, para isto eu recomendo que você crie seu repositório remoto em sua plataforma de preferência e realize a configuração de usuário da maneira que achar mais cômoda. Em seguida seguiremos com os comandos:</p>
+            <pre><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>seu/diretorio
 touch<span class="w"> </span>README.md<span class="w"> </span><span class="c1"># Somente para usuários de sistema Unix</span>
 <span class="nb">echo</span><span class="w"> </span>&gt;<span class="w"> </span>README.MD<span class="w"> </span><span class="c1"># Caso você esteja no Windows</span>
 git<span class="w"> </span>init
@@ -96,9 +151,132 @@ git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><
 git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"First commit"</span><span class="w"> </span><span class="c1"># -m nos proporciona inserir uma mensagem para facilitar o entendimento do commit</span>
 git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>&lt;branch_padrao&gt;<span class="w"> </span><span class="c1"># Onde -u é uma abreviação para o comando --set-upstream, que define seu ramo atual como sendo derivado do ramo selecionado</span>
 </code></pre>
-<p>Pronto, agora seu novo projeto está configurado.</p>
-</article>
-<footer class="tags"><span>tutorial</span><span>git</span></footer>
-</main>
+            <p>Pronto, agora seu novo projeto está configurado.</p>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2>Contato</h2>
+
+                    <p>Segunda a sexta, das 08:00 às 18:00</p>
+
+                    <a href="mailto:contato.bitej@gmail.com">
+                        <img src="/assets/icons/mail.svg" alt="" width="16" height="20">
+                        contato.bitej@gmail.com
+                    </a>
+
+                    <a href="tel:+5545998247429">
+                        <img src="/assets/icons/phone.svg" alt="" width="16" height="20">
+                        +55 (45) 9 98247429
+                    </a>
+
+                    <a href="https://www.google.com/maps/place/BIT+%E2%80%93+Empresa+J%C3%BAnior+de+Ci%C3%AAncia+da+Computa%C3%A7%C3%A3o/@-24.9881747,-53.4495957,166m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94f3d50001ca08b3:0xaf7a4dd297e8c220!8m2!3d-24.9881759!4d-53.448952!16s%2Fg%2F11nvt8__kl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img src="/assets/icons/map-pin.svg" alt="" width="16" height="20">
+                        UNIOESTE, Bloco F, Sala 7, Cascavel – PR, Brasil
+                    </a>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Institucional</h2>
+
+                    <a href="/sobre">Sobre</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/politica-de-privacidade">Política de Privacidade</a>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Redes sociais</h2>
+
+                    <a href="https://wa.me/554598247429" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://br.linkedin.com/company/bitej" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.instagram.com/bit.empresajunior" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.facebook.com/bitempresajunior" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2016-<span id="ano-atual">2026</span> BIT.
+                    Todos os direitos reservados.
+                </p>
+
+                <a href="#inicio">Voltar ao topo ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/velocity.min.js"></script>
+    <script>
+        // Ano no rodapé
+        document.getElementById('ano-atual').textContent =
+            new Date().getFullYear();
+
+        // Menu mobile
+        (function () {
+            var botao = document.getElementById('menu-toggle');
+            var menu = document.getElementById('menu');
+            var McButton = $("[data=hamburger-menu]");
+            var McBar1 = McButton.find("b:nth-child(1)");
+            var McBar3 = McButton.find("b:nth-child(3)");
+
+            function animarIcone(aberto) {
+                McButton.velocity("stop", true);
+                McBar1.velocity("stop", true);
+                McBar3.velocity("stop", true);
+
+                if (aberto) {
+                    McBar1.velocity({ top: "50%" }, { duration: 200, easing: "swing" });
+                    McBar3.velocity({ top: "50%" }, { duration: 200, easing: "swing" })
+                          .velocity({ rotateZ: "90deg" }, { duration: 800, easing: [500, 20] });
+                    McButton.velocity({ rotateZ: "135deg" }, { duration: 800, delay: 200, easing: [500, 20] });
+                } else {
+                    McBar3.velocity({ rotateZ: "0deg" }, { duration: 800, easing: [500, 20] })
+                          .velocity({ top: "100%" }, { duration: 200, easing: "swing" });
+                    McBar1.velocity({ top: "0%" }, { duration: 200, delay: 800, easing: "swing" });
+                    McButton.velocity({ rotateZ: "0deg" }, { duration: 800, easing: [500, 20] });
+                }
+            }
+
+            function definirMenu(aberto) {
+                var estavaAberto = menu.classList.contains('aberto');
+                menu.classList.toggle('aberto', aberto);
+                botao.classList.toggle('close', aberto);
+                botao.setAttribute('aria-expanded', aberto);
+                botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+
+                if (aberto !== estavaAberto) {
+                    McButton.toggleClass("active", aberto);
+                    animarIcone(aberto);
+                }
+            }
+
+            botao.addEventListener('click', function () {
+                definirMenu(botao.getAttribute('aria-expanded') !== 'true');
+            });
+
+            menu.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { definirMenu(false); });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.site-header')) definirMenu(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    definirMenu(false);
+                    botao.focus();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

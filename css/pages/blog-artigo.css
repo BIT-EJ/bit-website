@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Artigos do blog (pages/blog/*.html)
+   Carregue depois do main.css
+   ========================================================================== */
+
+/* Fundo e cores (claro ou escuro, conforme o sistema) */
+:root {
+    --art-bg: #fff;
+    --art-texto: #1f2328;
+    --art-suave: #59636e;
+    --art-linha: #d8dee4;
+    --art-bloco: #f3f4f6;
+    --art-link: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --art-bg: #0d1117;
+        --art-texto: #e6edf3;
+        --art-suave: #9198a1;
+        --art-linha: #30363d;
+        --art-bloco: #1c2128;
+        --art-link: #58a6ff;
+    }
+}
+
+.pagina-artigo {
+    background-color: var(--art-bg);
+}
+
+/* Remove o fundo estampado do restante do site */
+.pagina-artigo::before {
+    display: none;
+}
+
+
+/* =========================================
+   Corpo do artigo
+   ========================================= */
+
+.artigo {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+    overflow-wrap: break-word;
+    scroll-margin-top: var(--header-height);
+    font: 1.0625rem/1.7 system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+    color: var(--art-texto);
+    color-scheme: light dark;
+}
+
+.artigo ::selection {
+    background: Highlight;
+    color: HighlightText;
+}
+
+
+/* =========================================
+   Títulos e textos
+   ========================================= */
+
+.artigo :is(h1, h2, h3, h4, h5) {
+    margin: 2em 0 0.6em;
+    line-height: 1.25;
+    letter-spacing: normal;
+}
+
+.artigo h1 { font-size: 2rem; }
+.artigo h2 { font-size: 1.55rem; }
+.artigo h3 { font-size: 1.3rem; }
+.artigo :is(h4, h5) { font-size: 1.08rem; }
+
+.artigo header h1 {
+    margin: 0.2em 0 0.4em;
+    font-size: 2.4rem;
+}
+
+.artigo p {
+    margin: 1em 0;
+}
+
+.artigo .meta,
+.artigo .lead {
+    color: var(--art-suave);
+}
+
+.artigo .meta { font-size: 0.9rem; }
+.artigo .lead { font-size: 1.15rem; }
+
+.artigo a,
+.artigo a:hover {
+    color: var(--art-link);
+    text-decoration: underline;
+}
+
+.artigo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   Código, citações, tabelas e divisores
+   ========================================= */
+
+.artigo code {
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    background: var(--art-bloco);
+    font-family: ui-monospace, Consolas, 'Ubuntu Mono', monospace;
+    font-size: 0.9em;
+}
+
+.artigo pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--art-linha);
+    border-radius: 8px;
+    background: #0d1117;
+    color: #e6edf3;
+    line-height: 1.5;
+}
+
+.artigo pre code {
+    padding: 0;
+    background: none;
+}
+
+.artigo blockquote {
+    margin: 1.5em 0;
+    padding: 0 1em;
+    border-left: 4px solid var(--art-linha);
+    color: var(--art-suave);
+}
+
+.artigo .tb {
+    overflow-x: auto;
+}
+
+.artigo table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.artigo :is(th, td) {
+    padding: 0.5em 0.8em;
+    border: 1px solid var(--art-linha);
+}
+
+.artigo th {
+    background: var(--art-bloco);
+}
+
+.artigo hr {
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px solid var(--art-linha);
+}

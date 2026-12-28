@@ -1,69 +1,124 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O que é um algoritmo?</title>
-<meta name="description" content="Uma introdução à base da ciência da computação (aula 01)">
-<style>
-:root{--bg:#fff;--tx:#1f2328;--mu:#59636e;--ln:#d8dee4;--sf:#f3f4f6;--lk:#0969da;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--tx:#e6edf3;--mu:#9198a1;--ln:#30363d;--sf:#1c2128;--lk:#58a6ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1.0625rem/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Ubuntu,sans-serif}
-main{max-width:48rem;margin:auto;padding:2.5rem 1.25rem 4rem;overflow-wrap:break-word}
-h1,h2,h3,h4,h5{line-height:1.25;margin:2em 0 .6em}h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.3rem}h4,h5{font-size:1.08rem}
-header h1{font-size:2.4rem;margin:.2em 0 .4em}.meta,.lead{color:var(--mu)}.meta{font-size:.9rem}.lead{font-size:1.15rem}
-a{color:var(--lk)}img{display:block;max-width:100%;height:auto;margin:1.5rem auto;border-radius:6px}
-code{font-family:ui-monospace,Consolas,'Ubuntu Mono',monospace;font-size:.9em;background:var(--sf);padding:.15em .35em;border-radius:4px}
-pre{background:#0d1117;color:#e6edf3;padding:1rem;border-radius:8px;border:1px solid var(--ln);overflow-x:auto;line-height:1.5}pre code{background:none;padding:0}
-blockquote{margin:1.5em 0;padding:0 1em;border-left:4px solid var(--ln);color:var(--mu)}
-.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--ln);padding:.5em .8em}th{background:var(--sf)}
-hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:3rem}.tags span{background:var(--sf);padding:.1em .7em;border-radius:99px;font-size:.85rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>O que é um algoritmo? | BIT</title>
+    <meta name="description" content="Uma introdução à base da ciência da computação (aula 01)">
+    <meta name="author" content="Eric Santos">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="canonical" href="https://www.bitej.com.br/blog/introducao_a_programacao_01">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.bitej.com.br/blog/introducao_a_programacao_01">
+    <meta property="og:title" content="O que é um algoritmo? | BIT">
+    <meta property="og:description" content="Uma introdução à base da ciência da computação (aula 01)">
+    <meta property="og:image" content="/assets/images/logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="O que é um algoritmo? | BIT">
+    <meta name="twitter:description" content="Uma introdução à base da ciência da computação (aula 01)">
+    <meta name="twitter:image" content="/assets/images/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/pages/blog-artigo.css">
 </head>
-<body>
-<main>
-<header>
-<p class="meta">14/10/2024 | Eric Santos | Tutoriais</p>
-<h1>O que é um algoritmo?</h1>
-<p class="lead">Uma introdução à base da ciência da computação (aula 01)</p>
-<img src="/assets/images/LogoCC.png" alt="Logo do curso de Ciências da Computação da UNIOESTE" style="max-width:25%">
-</header>
-<article>
-<h2><a name=""></a>O que é um algoritmo?</h2>
-<p><img src="/assets/images/algoritmo-1.png" alt="Exemplo de algoritmo de compras" /></p>
-<p>Um algoritmo é uma sequência de instruções bem definidas e finitas, que, quando seguidas corretamente, resolvem um problema ou realizam uma tarefa específica.</p>
-<p>No contexto da computação, um algoritmo descreve um conjunto de passos que transformam uma entrada (input) em uma saída (output) desejada.</p>
-<h3>Exemplos de Algoritmos na vida real</h3>
-<p>Os algoritmos não se limitam apenas ao mundo digital; eles também estão presentes no cotidiano em situações comuns. Dois exemplos práticos são:</p>
-<ul>
-<li>
-<p>Receitas de culinária: Cada passo para preparar um prato segue um algoritmo. Por exemplo, uma receita pode começar com a mistura de ingredientes, seguidos de etapas como cozinhar e temperar, até chegar ao prato final.</p>
-</li>
-<li>
-<p>Instruções de montagem: Seguir um manual de montagem para construir um móvel é outro exemplo. Cada passo detalha como peças se conectam até formar o produto final.</p>
-</li>
-</ul>
-<p>Ambos os exemplos mostram que um algoritmo pode ser visto como uma &quot;receita&quot; para resolver um problema, seja na cozinha ou na montagem de algo.</p>
-<h3>Diferença enre Algoritmos e Programas</h3>
-<p>Você sabia que existe diferença entre um Algoritmo e um Programa? Não? Pois segundo as definições:</p>
-<p>Um algoritmo é um conceito teórico, uma lista de etapas a serem seguidas para resolver um determinado problema.</p>
-<p>Um programa é a implementação na prática desse algoritmo em uma determinada linguagem de programação.</p>
-<p>Agora fica a questão, o que é uma linguagem de programação? Antes de responder isso, abordaremos os chamados Pseudocódigos.</p>
-<h2>Noções de Pseudocódigo</h2>
-<p>Pseucódigo pode ser entendido como a forma intermediária de representar os algoritmos, antes da codificação propriamente de uma linguagem de programação.</p>
-<p>Ele usa notações simples, sem regras rígidas de sintaxe, aproximando-se da linguagem humana.</p>
-<p>Sua utilização se dá por:</p>
-<ul>
-<li>
-<p>Facilita a compreensão do algoritmo para iniciantes;</p>
-</li>
-<li>
-<p>Ajuda a identificar problemas de lógica antes de uma implementação.</p>
-</li>
-</ul>
-<h3>Exemplo simples de pseudocódigo</h3>
-<pre><code class="language-plaintext">Início
+
+<body class="pagina-artigo">
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo" aria-label="BIT - Página inicial">
+                <svg class="logo-icon"
+                     viewBox="0 0 181 222"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <path fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M92.5 119L0.5 64.5V168L92.5 221.5V203V119ZM75.5 142.5L40.5 122.5V161.5L75.5 181.5V142.5Z"
+                          fill="#0A70B8"/>
+                    <path d="M136.5 27.5L45.5 87.5L0.5 60.5L95.5 0.5L136.5 27.5Z"
+                          fill="#0A70B8"/>
+                    <path d="M181 58L139 29L48.5 88.5L95.5 117L121.5 98.5V205.5L151.5 184.5V77.5L181 58Z"
+                          fill="#57585A"/>
+                </svg>
+
+                <span class="logo-text">BIT</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                <span class="menu-icon" data="hamburger-menu" aria-hidden="true">
+                    <b></b>
+                    <b></b>
+                    <b></b>
+                </span>
+            </button>
+
+            <nav class="nav" id="menu" aria-label="Menu principal">
+                <a href="/sobre" class="nav-link">Sobre</a>
+                <a href="/servicos" class="nav-link">Serviços</a>
+                <a href="/projetos" class="nav-link">Projetos</a>
+                <a href="/equipe" class="nav-link">Equipe</a>
+                <a href="/blog" class="nav-link">Blog</a>
+                <a href="/faq" class="nav-link">FAQ</a>
+                <a href="/processo-seletivo" class="nav-link">Processo seletivo</a>
+                <a href="/contato" class="btn btn-primary btn-sm">Fale conosco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="artigo" id="inicio">
+        <!-- CONTEÚDO -->
+        <header>
+            <p class="meta">14/10/2024 | Eric Santos | Tutoriais</p>
+            <h1>O que é um algoritmo?</h1>
+            <p class="lead">Uma introdução à base da ciência da computação (aula 01)</p>
+            <img src="/assets/images/LogoCC.png" alt="Logo do curso de Ciências da Computação da UNIOESTE" style="max-width:25%">
+        </header>
+        <article>
+            <h2><a name=""></a>O que é um algoritmo?</h2>
+            <p><img src="/assets/images/algoritmo-1.png" alt="Exemplo de algoritmo de compras" /></p>
+            <p>Um algoritmo é uma sequência de instruções bem definidas e finitas, que, quando seguidas corretamente, resolvem um problema ou realizam uma tarefa específica.</p>
+            <p>No contexto da computação, um algoritmo descreve um conjunto de passos que transformam uma entrada (input) em uma saída (output) desejada.</p>
+            <h3>Exemplos de Algoritmos na vida real</h3>
+            <p>Os algoritmos não se limitam apenas ao mundo digital; eles também estão presentes no cotidiano em situações comuns. Dois exemplos práticos são:</p>
+            <ul>
+                <li>
+                    <p>Receitas de culinária: Cada passo para preparar um prato segue um algoritmo. Por exemplo, uma receita pode começar com a mistura de ingredientes, seguidos de etapas como cozinhar e temperar, até chegar ao prato final.</p>
+                </li>
+                <li>
+                    <p>Instruções de montagem: Seguir um manual de montagem para construir um móvel é outro exemplo. Cada passo detalha como peças se conectam até formar o produto final.</p>
+                </li>
+            </ul>
+            <p>Ambos os exemplos mostram que um algoritmo pode ser visto como uma &quot;receita&quot; para resolver um problema, seja na cozinha ou na montagem de algo.</p>
+            <h3>Diferença enre Algoritmos e Programas</h3>
+            <p>Você sabia que existe diferença entre um Algoritmo e um Programa? Não? Pois segundo as definições:</p>
+            <p>Um algoritmo é um conceito teórico, uma lista de etapas a serem seguidas para resolver um determinado problema.</p>
+            <p>Um programa é a implementação na prática desse algoritmo em uma determinada linguagem de programação.</p>
+            <p>Agora fica a questão, o que é uma linguagem de programação? Antes de responder isso, abordaremos os chamados Pseudocódigos.</p>
+            <h2>Noções de Pseudocódigo</h2>
+            <p>Pseucódigo pode ser entendido como a forma intermediária de representar os algoritmos, antes da codificação propriamente de uma linguagem de programação.</p>
+            <p>Ele usa notações simples, sem regras rígidas de sintaxe, aproximando-se da linguagem humana.</p>
+            <p>Sua utilização se dá por:</p>
+            <ul>
+                <li>
+                    <p>Facilita a compreensão do algoritmo para iniciantes;</p>
+                </li>
+                <li>
+                    <p>Ajuda a identificar problemas de lógica antes de uma implementação.</p>
+                </li>
+            </ul>
+            <h3>Exemplo simples de pseudocódigo</h3>
+            <pre><code class="language-plaintext">Início
   leia(x, y)
 
   se x &gt; y então
@@ -77,14 +132,137 @@ hr{border:0;border-top:1px solid var(--ln);margin:2em 0}
   fim-se
 Fim
 </code></pre>
-<p>No pseudocódigo acima, podemos ver os passos sequenciais que devem ser seguidos para dado dois valores declarados pelo usuário, qual deles é maior. Esse tipo de representação mais simples torna mais fácil traduzir a lógica para um programa em qualquer linguagem de programação.</p>
-<h2>Linguagens de Programação</h2>
-<p>Uma vez que você sabe o que são os pseudocódigos, você está pronto para aprender o que são as linguagens de programação.</p>
-<p>Podemos abstrair a ideia de linguagem de programação como um conjunto formal de regras e instruções que permite a um programador comunicar-se com o computador para realizar uma tarefa. Essas linguagens possuem uma sintaxe e ferramentas necessárias para escrever programas, ou seja, implementar algoritmos de forma que a máquina possa entender e executar.</p>
-<p>Existem diversas linguagens disponíveis para utilização pois cada uma foi criada com propósitos específicos, e mesmo as que atuam em áreas iguais possuem características que as diferem uma da outra (performance, sintaxe, paradigmas etc.). Por exemplo, algumas linguagens são otimizadas para o desenvolvimento de aplicativos de alta performance, como C e C++, enquanto outras, como Python, focam na simplicidade e legibilidade, sendo amplamente usadas para automação, inteligência artifical e análise de dados.</p>
-<p>Mas não se desespere com tantas linguagens! Para te introduzir ao mundo da programação, será ensinada C, uma linguagem poderosa e amplamente utilizada. C é uma linguagem que oferece uma compreensão sólida dos conceitos fundamentais da programação, como controle de fluxo, manipulação de dados e estruturas. Ao aprender C, você terá uma base sólida que facilitará a transição para outras linguagens no futuro.</p>
-</article>
-<footer class="tags"><span>tutorial</span><span>computacao</span><span>programacao</span></footer>
-</main>
+            <p>No pseudocódigo acima, podemos ver os passos sequenciais que devem ser seguidos para dado dois valores declarados pelo usuário, qual deles é maior. Esse tipo de representação mais simples torna mais fácil traduzir a lógica para um programa em qualquer linguagem de programação.</p>
+            <h2>Linguagens de Programação</h2>
+            <p>Uma vez que você sabe o que são os pseudocódigos, você está pronto para aprender o que são as linguagens de programação.</p>
+            <p>Podemos abstrair a ideia de linguagem de programação como um conjunto formal de regras e instruções que permite a um programador comunicar-se com o computador para realizar uma tarefa. Essas linguagens possuem uma sintaxe e ferramentas necessárias para escrever programas, ou seja, implementar algoritmos de forma que a máquina possa entender e executar.</p>
+            <p>Existem diversas linguagens disponíveis para utilização pois cada uma foi criada com propósitos específicos, e mesmo as que atuam em áreas iguais possuem características que as diferem uma da outra (performance, sintaxe, paradigmas etc.). Por exemplo, algumas linguagens são otimizadas para o desenvolvimento de aplicativos de alta performance, como C e C++, enquanto outras, como Python, focam na simplicidade e legibilidade, sendo amplamente usadas para automação, inteligência artifical e análise de dados.</p>
+            <p>Mas não se desespere com tantas linguagens! Para te introduzir ao mundo da programação, será ensinada C, uma linguagem poderosa e amplamente utilizada. C é uma linguagem que oferece uma compreensão sólida dos conceitos fundamentais da programação, como controle de fluxo, manipulação de dados e estruturas. Ao aprender C, você terá uma base sólida que facilitará a transição para outras linguagens no futuro.</p>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2>Contato</h2>
+
+                    <p>Segunda a sexta, das 08:00 às 18:00</p>
+
+                    <a href="mailto:contato.bitej@gmail.com">
+                        <img src="/assets/icons/mail.svg" alt="" width="16" height="20">
+                        contato.bitej@gmail.com
+                    </a>
+
+                    <a href="tel:+5545998247429">
+                        <img src="/assets/icons/phone.svg" alt="" width="16" height="20">
+                        +55 (45) 9 98247429
+                    </a>
+
+                    <a href="https://www.google.com/maps/place/BIT+%E2%80%93+Empresa+J%C3%BAnior+de+Ci%C3%AAncia+da+Computa%C3%A7%C3%A3o/@-24.9881747,-53.4495957,166m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94f3d50001ca08b3:0xaf7a4dd297e8c220!8m2!3d-24.9881759!4d-53.448952!16s%2Fg%2F11nvt8__kl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img src="/assets/icons/map-pin.svg" alt="" width="16" height="20">
+                        UNIOESTE, Bloco F, Sala 7, Cascavel – PR, Brasil
+                    </a>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Institucional</h2>
+
+                    <a href="/sobre">Sobre</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/politica-de-privacidade">Política de Privacidade</a>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Redes sociais</h2>
+
+                    <a href="https://wa.me/554598247429" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://br.linkedin.com/company/bitej" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.instagram.com/bit.empresajunior" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.facebook.com/bitempresajunior" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2016-<span id="ano-atual">2026</span> BIT.
+                    Todos os direitos reservados.
+                </p>
+
+                <a href="#inicio">Voltar ao topo ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/velocity.min.js"></script>
+    <script>
+        // Ano no rodapé
+        document.getElementById('ano-atual').textContent =
+            new Date().getFullYear();
+
+        // Menu mobile
+        (function () {
+            var botao = document.getElementById('menu-toggle');
+            var menu = document.getElementById('menu');
+            var McButton = $("[data=hamburger-menu]");
+            var McBar1 = McButton.find("b:nth-child(1)");
+            var McBar3 = McButton.find("b:nth-child(3)");
+
+            function animarIcone(aberto) {
+                McButton.velocity("stop", true);
+                McBar1.velocity("stop", true);
+                McBar3.velocity("stop", true);
+
+                if (aberto) {
+                    McBar1.velocity({ top: "50%" }, { duration: 200, easing: "swing" });
+                    McBar3.velocity({ top: "50%" }, { duration: 200, easing: "swing" })
+                          .velocity({ rotateZ: "90deg" }, { duration: 800, easing: [500, 20] });
+                    McButton.velocity({ rotateZ: "135deg" }, { duration: 800, delay: 200, easing: [500, 20] });
+                } else {
+                    McBar3.velocity({ rotateZ: "0deg" }, { duration: 800, easing: [500, 20] })
+                          .velocity({ top: "100%" }, { duration: 200, easing: "swing" });
+                    McBar1.velocity({ top: "0%" }, { duration: 200, delay: 800, easing: "swing" });
+                    McButton.velocity({ rotateZ: "0deg" }, { duration: 800, easing: [500, 20] });
+                }
+            }
+
+            function definirMenu(aberto) {
+                var estavaAberto = menu.classList.contains('aberto');
+                menu.classList.toggle('aberto', aberto);
+                botao.classList.toggle('close', aberto);
+                botao.setAttribute('aria-expanded', aberto);
+                botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+
+                if (aberto !== estavaAberto) {
+                    McButton.toggleClass("active", aberto);
+                    animarIcone(aberto);
+                }
+            }
+
+            botao.addEventListener('click', function () {
+                definirMenu(botao.getAttribute('aria-expanded') !== 'true');
+            });
+
+            menu.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { definirMenu(false); });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.site-header')) definirMenu(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    definirMenu(false);
+                    botao.focus();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
