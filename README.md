@@ -22,4 +22,4 @@ Para adicionar um novo artigo ao blog do site:
 
 1. Adicione o arquivo HTML do artigo dentro da pasta `/pages/blog`.
 2. Altere o arquivo `/pages/blog/lista.json`, adicionando **no início do JSON** um novo item contendo exatamente as mesmas informações presentes no HTML já adicionado.
-3. Confira se o campo `"slang"` do item adicionado em `lista.json` é exatamente igual ao nome do arquivo HTML adicionado na pasta `blog`..
+3. Confira se o campo `"slang"` do item adicionado em `lista.json` é exatamente igual ao nome do arquivo HTML adicionado na pasta `blog`.
