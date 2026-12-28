@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "introducao_a_programacao_03",
+    "tag": "Tutoriais",
+    "name": "Entrada e Saída #03",
+    "description": "Aprenda as funções de entrada e saída da linguagem C (aula 03).",
+    "date": "2024-12-04",
+    "author": "Eric Santos"
+  },
+  {
+    "slug": "introducao_a_html_01",
+    "tag": "Tutoriais",
+    "name": "Introdução ao HTML",
+    "description": "Entenda como funciona o HTML (aula 01).",
+    "date": "2024-11-19",
+    "author": "Matheus Pesarini"
+  },
+  {
+    "slug": "introducao_a_programacao_02",
+    "tag": "Tutoriais",
+    "name": "Primeiros Comandos e Tipos de Dados",
+    "description": "Entenda como a linguagem C funciona e comece a programar (aula 02).",
+    "date": "2024-10-25",
+    "author": "Eric Santos"
+  },
+  {
+    "slug": "introducao_a_programacao_01",
+    "tag": "Tutoriais",
+    "name": "O que é um algoritmo?",
+    "description": "Uma introdução à base da ciência da computação (aula 01).",
+    "date": "2024-10-14",
+    "author": "Eric Santos"
+  },
+  {
+    "slug": "series-temporais",
+    "tag": "Machine Learning",
+    "name": "Introdução a Séries Temporais",
+    "description": "Uma breve introdução à análise de séries temporais e algumas aplicações.",
+    "date": "2024-10-13",
+    "author": "Gustavo Portela Rautenberg"
+  },
+  {
+    "slug": "por-que-aprender-estatistica",
+    "tag": "Matemática",
+    "name": "Por que aprender estatística?",
+    "description": "Uma breve introdução à estatística, principalmente na área de programação.",
+    "date": "2024-10-07",
+    "author": "Augusto Dal Prá"
+  },
+  {
+    "slug": "banco-de-dados-conceitos-e-importancia",
+    "tag": "Tutoriais",
+    "name": "Banco de Dados - Conceitos e Importância",
+    "description": "O significado de banco de dados, seus conceitos relacionados e exemplos que demonstram sua importância.",
+    "date": "2024-10-01",
+    "author": "Michel Caesar"
+  },
+  {
+    "slug": "introducao-a-git",
+    "tag": "Tutoriais",
+    "name": "Introdução ao Git",
+    "description": "Uma introdução ao funcionamento e à utilização da ferramenta Git.",
+    "date": "2024-10-01",
+    "author": "João Vitor Biederman"
+  }
+]

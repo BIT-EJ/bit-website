@@ -93,87 +93,7 @@
                 </div>
 
                 <!-- Artigos, do mais recente para o mais antigo -->
-                <div class="pj-grid">
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Tutoriais</p>
-                            <h3>Entrada e Saída #03</h3>
-                            <p>Aprenda as funções de entrada e saída da linguagem C (aula 03).</p>
-                            <p><time datetime="2024-12-04">04/12/2024</time> · Eric Santos</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/introducao_a_programacao_03">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Tutoriais</p>
-                            <h3>Introdução ao HTML</h3>
-                            <p>Entenda como funciona o HTML (aula 01).</p>
-                            <p><time datetime="2024-11-19">19/11/2024</time> · Matheus Pesarini</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/introducao_a_html_01">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Tutoriais</p>
-                            <h3>Primeiros Comandos e Tipos de Dados</h3>
-                            <p>Entenda como a linguagem C funciona e comece a programar (aula 02).</p>
-                            <p><time datetime="2024-10-25">25/10/2024</time> · Eric Santos</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/introducao_a_programacao_02">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Tutoriais</p>
-                            <h3>O que é um algoritmo?</h3>
-                            <p>Uma introdução à base da ciência da computação (aula 01).</p>
-                            <p><time datetime="2024-10-14">14/10/2024</time> · Eric Santos</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/introducao_a_programacao_01">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Machine Learning</p>
-                            <h3>Introdução a Séries Temporais</h3>
-                            <p>Uma breve introdução à análise de séries temporais e algumas aplicações.</p>
-                            <p><time datetime="2024-10-13">13/10/2024</time> · Gustavo Portela Rautenberg</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/series-temporais">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Matemática</p>
-                            <h3>Por que aprender estatística?</h3>
-                            <p>Uma breve introdução à estatística, principalmente na área de programação.</p>
-                            <p><time datetime="2024-10-07">07/10/2024</time> · Augusto Dal Prá</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/por-que-aprender-estatistica">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Tutoriais</p>
-                            <h3>Banco de Dados - Conceitos e Importância</h3>
-                            <p>O significado de banco de dados, seus conceitos relacionados e exemplos que demonstram sua importância.</p>
-                            <p><time datetime="2024-10-01">01/10/2024</time> · Michel Caesar</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/banco-de-dados-conceitos-e-importancia">Ler artigo</a>
-                        </div>
-                    </article>
-
-                    <article class="card pj-card">
-                        <div class="pj-corpo">
-                            <p class="etiqueta">Tutoriais</p>
-                            <h3>Introdução ao Git</h3>
-                            <p>Uma introdução ao funcionamento e à utilização da ferramenta Git.</p>
-                            <p><time datetime="2024-10-01">01/10/2024</time> · João Vitor Biederman</p>
-                            <a class="btn btn-outline btn-sm" href="/blog/introducao-a-git">Ler artigo</a>
-                        </div>
-                    </article>
-                </div>
+                <div class="pj-grid" id="lista-artigos"></div>
             </div>
         </section>
     </main>
@@ -299,6 +219,33 @@
                     botao.focus();
                 }
             });
+        })();
+    </script>
+    <script>
+        // Lista artigos
+        (async () => {
+          const grid = document.getElementById('lista-artigos');
+          const res = await fetch('blog/lista.json');
+          const posts = await res.json();
+
+          posts.sort((a, b) => b.date.localeCompare(a.date));
+
+          const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
+
+          grid.innerHTML = posts.map(p => {
+            const [y, m, d] = p.date.split('-');
+            const dataBR = fmt.format(new Date(Date.UTC(y, m - 1, d)));
+            return `
+              <article class="card pj-card">
+                <div class="pj-corpo">
+                  <p class="etiqueta">${p.tag}</p>
+                  <h3>${p.name}</h3>
+                  <p>${p.description}</p>
+                  <p><time datetime="${p.date}">${dataBR}</time> · ${p.author}</p>
+                  <a class="btn btn-outline btn-sm" href="/blog/${p.slug}">Ler artigo</a>
+                </div>
+              </article>`;
+          }).join('');
         })();
     </script>
 </body>
